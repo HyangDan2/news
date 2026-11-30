@@ -5,10 +5,79 @@
 // Supported: YYYY-MM-DD-am.html / YYYY-MM-DD-pm.html, index.html, JPG/JPEG/PNG/WebP,
 // and optional archive.json with {editions:[{path,title,...}]} or an array.
 // Archive is rebuilt from actual edition paths; no source files are deleted.
+// Head meta is enforced at publish time: index.html gets the HD2Lab favicon / OG /
+// Twitter block and edition pages get at least the favicon links. Both injections are
+// idempotent, so a page that already carries the tags is uploaded byte-for-byte as is.
 function installNewsTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'syncNewsToGitHub')
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('syncNewsToGitHub').timeBased().everyMinutes(10).create();
+}
+
+// ---- HD2Lab head meta (identical to the block added to index.html in 4ffb39d) ----
+// Generated from index.html; keep in sync when the canonical block changes.
+var NEWS_META_HEAD = [
+  '  <!-- SEO / Share (HD2Lab) -->',
+  '  <meta name="description" content="미국·유럽 증시 종목 심층분석, AI 신기술·쌀먹 루트, 1930s 시사만평을 조간 06:05·석간 18:30 두 판으로 정리해 일자·시간대별로 보관하는 데일리 뉴스 아카이브입니다." />'
+];
+var NEWS_FAVICON_LINKS = [
+  '  <link rel="icon" type="image/svg+xml" href="/news/assets/favicon.svg?v=20261201" />',
+  '  <link rel="icon" type="image/png" sizes="32x32" href="/news/assets/favicon-32x32.png?v=20261201" />',
+  '  <link rel="apple-touch-icon" sizes="180x180" href="/news/assets/apple-touch-icon.png?v=20261201" />'
+];
+var NEWS_SHARE_META = [
+  '  <meta property="og:type" content="website" />',
+  '  <meta property="og:site_name" content="HD2Lab" />',
+  '  <meta property="og:locale" content="ko_KR" />',
+  '  <meta property="og:title" content="THE GLOBAL BRIEF — 조간·석간 통합 데일리 뉴스 아카이브" />',
+  '  <meta property="og:description" content="미국·유럽 증시 종목 심층분석 · AI 신기술·쌀먹 루트 · 1930s 시사만평 통합판. 조간 06:05, 석간 18:30 KST — 두 판을 한 아카이브에 모았습니다." />',
+  '  <meta property="og:url" content="https://hyangdan2.github.io/news/" />',
+  '  <meta property="og:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />',
+  '  <meta property="og:image:secure_url" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />',
+  '  <meta property="og:image:type" content="image/png" />',
+  '  <meta property="og:image:width" content="1200" />',
+  '  <meta property="og:image:height" content="630" />',
+  '  <meta property="og:image:alt" content="HD2Lab THE GLOBAL BRIEF — Two editions, one archive. 조간 06:05·석간 18:30 KST 데일리 뉴스 아카이브." />',
+  '  <meta name="twitter:card" content="summary_large_image" />',
+  '  <meta name="twitter:title" content="THE GLOBAL BRIEF — 조간·석간 통합 데일리 뉴스 아카이브" />',
+  '  <meta name="twitter:description" content="미국·유럽 증시 종목 심층분석 · AI 신기술·쌀먹 루트 · 1930s 시사만평 통합판. 조간 06:05 · 석간 18:30 KST." />',
+  '  <meta name="twitter:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />'
+];
+
+// Insert the given head lines after <title>…</title> (or before </head> as a fallback).
+// Blank lines around the inserted block are normalized so re-insertion is byte-stable,
+// and the file's own line ending (LF or CRLF) is kept.
+function insertNewsHeadLines(html, lines) {
+  const nl = /\r\n/.test(html) ? '\r\n' : '\n';
+  const body = lines.join(nl);
+  const title = /<\/title\s*>/i.exec(html);
+  if (title) {
+    const at = title.index + title[0].length;
+    const rest = html.slice(at).replace(/^(?:\r?\n)(?:[ \t]*\r?\n)*/, nl);
+    return html.slice(0, at) + nl + nl + body + nl + rest;
+  }
+  const head = /<\/head\s*>/i.exec(html);
+  if (!head) return html;
+  const rest = html.slice(head.index).replace(/^(?:\r?\n)+/, '');
+  return html.slice(0, head.index).replace(/[ \t\r\n]*$/, '') + nl + body + nl + rest;
+}
+
+// Idempotent favicon / share meta injection.
+// share=true (index.html): full block (description + icons + OG + Twitter).
+// share=false (edition pages): favicon links only, because og:url must stay the archive root.
+function ensureNewsHeadMeta(html, share) {
+  if (typeof html !== 'string' || html.indexOf('<head') < 0) return html;
+  const hasFavicon = /assets\/favicon\.svg/i.test(html);
+  const hasShare = /property\s*=\s*["']og:image["']/i.test(html);
+  let lines = [];
+  if (share && !hasShare) {
+    lines = lines.concat(NEWS_META_HEAD);
+    if (!hasFavicon) lines = lines.concat(NEWS_FAVICON_LINKS);
+    lines = lines.concat(NEWS_SHARE_META);
+  } else if (!hasFavicon) {
+    lines = lines.concat(NEWS_FAVICON_LINKS);
+  }
+  return lines.length ? insertNewsHeadLines(html, lines) : html;
 }
 
 function syncNewsToGitHub() {
@@ -78,6 +147,12 @@ function syncNewsToGitHub() {
       const blob=item.file.getBlob();
       if (item.path==='archive.json') {
         manifest(blob.getDataAsString('UTF-8')).forEach((value,key)=>metadata.set(key,value));
+      } else if (item.path==='index.html' || item.path.startsWith('editions/')) {
+        // Keep favicon / OG tags on the published page regardless of the Drive source.
+        const html=blob.getDataAsString('UTF-8');
+        const patched=ensureNewsHeadMeta(html, item.path==='index.html');
+        if (patched===html) stage(item.path,blob.getBytes());
+        else stage(item.path,Utilities.newBlob(patched,'text/html',item.file.getName()).getBytes());
       } else stage(item.path,blob.getBytes());
     }
     const editions=Array.from(paths).filter(path=>path.startsWith('editions/') && editionPattern.test(path.slice(9)))

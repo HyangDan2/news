@@ -163,7 +163,15 @@ function syncNewsToGitHub() {
     stage('archive.json',Utilities.newBlob(JSON.stringify({editions:editions},null,2)+'\n').getBytes());
     if (entries.length) {
       const newTree=api('post','/git/trees',{base_tree:baseTree,tree:entries}).sha;
-      const commit=api('post','/git/commits',{message:'Publish news batch',tree:newTree,parents:[head]}).sha;
+      // Own the batch commit as HD2 <chunxiang2022@gmail.com>. Without this the API
+      // attributes author/committer to the token's account, so automated publishes and
+      // hand-made commits showed different authors. committer defaults to author on
+      // GitHub, but both are sent so the pair can never drift. date is optional
+      // (GitHub uses "now" otherwise); it is sent in the documented UTC
+      // YYYY-MM-DDTHH:MM:SSZ form, milliseconds dropped, and shared by both identities.
+      const commitDate=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
+      const commitIdentity={name:'HD2',email:'chunxiang2022@gmail.com',date:commitDate};
+      const commit=api('post','/git/commits',{message:'Publish news batch',tree:newTree,parents:[head],author:commitIdentity,committer:commitIdentity}).sha;
       api('patch','/git/refs/heads/'+encodeURIComponent(branch),{sha:commit,force:false});
       console.log('Published commit '+commit);
     } else console.log('No content changes');

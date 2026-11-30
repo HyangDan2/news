@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HD2Lab News</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:64px auto;padding:0 24px;color:#192431;background:#f8fafc}h1{font-size:2.4rem;letter-spacing:-.05em;margin-bottom:4px}p{color:#64748b}a{color:#1755a5}li{padding:14px 0;border-bottom:1px solid #dbe2ea}small{color:#64748b}ul{padding:0;list-style:none}</style></head>
+<body><header><small>HD2LAB / NEWS</small><h1>News Archive</h1><p>뉴스 에디션 아카이브</p></header><main><p id="status" role="status">불러오는 중…</p><ul id="editions"></ul></main>
+<script>
+(async()=>{const status=document.getElementById('status'),list=document.getElementById('editions');try{const r=await fetch('./archive.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);const data=await r.json();const items=Array.isArray(data)?data:data.editions;if(!Array.isArray(items))throw Error('Invalid archive');for(const item of items){const path=item.path;if(typeof path!=='string'||!/^editions\/[0-9]{4}-[0-9]{2}-[0-9]{2}-(am|pm)\.html$/.test(path))continue;const li=document.createElement('li'),a=document.createElement('a');a.href='./'+path;a.textContent=item.title||path.split('/').pop();li.append(a);list.append(li)}status.textContent=list.children.length?'최신 에디션':'아직 발행된 뉴스가 없습니다.'}catch(e){status.textContent='아카이브를 불러오지 못했습니다.'}})();
+</script></body></html>

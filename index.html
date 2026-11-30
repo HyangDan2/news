@@ -124,6 +124,14 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ruby { ruby-position: over; }
+    rt {
+      font-size: 0.62em;
+      color: var(--accent-crimson);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .lang-line-jp { line-height: 2.35; }
   </style>
 </head>
 <body class="min-h-screen pb-24">
@@ -250,16 +258,28 @@
       <div id="cartoons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- 주요 뉴스 6대 섹션 카드 (정치 · 경제 · 스포츠 · 북한 · 교육 · 외국어) -->
-    <section id="section-six-news" class="mb-7" data-tags="정치,경제,스포츠,북한,교육,외국어">
+    <!-- 주요 뉴스 5대 데스크 (정치 · 경제 · 스포츠 · 북한 · 교육 — 균형 2+3 그리드) -->
+    <section id="section-six-news" class="mb-7" data-tags="정치,경제,스포츠,북한,교육">
       <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">DAILY 6-DESK BRIEFING</span>
-          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">주요 뉴스 6대 데스크 — 정치 · 경제 · 스포츠 · 북한 · 교육 · 외국어</h2>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">DAILY 5-DESK BRIEFING</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">주요 뉴스 5대 데스크 — 정치 · 경제 · 스포츠 · 북한 · 교육</h2>
         </div>
-        <button id="btn-toggle-lang-ko" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold">외국어 해석 가리기</button>
+        <span class="text-xs text-muted">핵심 이슈별 원문 출처 연결</span>
       </div>
-      <div id="six-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="six-news-grid" class="grid grid-cols-1 md:grid-cols-6 gap-4"></div>
+    </section>
+
+    <!-- 오늘의 외국어 회화 전용 섹션 (조간: 일본어 후리가나 / 석간: 중국어 병음) -->
+    <section id="section-language" class="mb-7" data-tags="외국어">
+      <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+        <div>
+          <span id="lang-section-kicker" class="text-xs font-bold uppercase tracking-wider" style="color: #0f766e;">DAILY LANGUAGE DESK</span>
+          <h2 id="lang-section-title" class="font-serif-kr text-xl sm:text-2xl font-bold"></h2>
+        </div>
+        <button id="btn-toggle-lang-ko" type="button" class="chip-btn px-3 py-1.5 rounded-lg text-xs font-semibold">한국어 해석 가리기</button>
+      </div>
+      <div id="language-container"></div>
     </section>
 
     <!-- Top Pick (Market Mover) 1종목 심층 특집 기사 -->
@@ -524,16 +544,21 @@
             url: 'https://www.hani.co.kr/arti/politics/assembly/1289785.html'
           },
           {
-            category: '외국어 · 조간 일본어', badgeColor: '#0f766e', tag: '외국어',
+            category: '조간 일본어 · 후리가나', badgeColor: '#0f766e', tag: '외국어',
             isLanguage: true,
-            langName: '오늘의 일본어 대화 (AI 요금·반도체 반등)',
+            langType: 'jp',
+            langName: '오늘의 일본어 대화 — AI 요금 전환 & 메모리 반도체 반등',
             lines: [
-              { speaker: 'A', orig: '今日からGemini 4 CarbonのAPI料金が倍になるそうですね。', read: '쿄오카라 제미나이 포 카본노 API 료오킨가 바이니 나루 소오데스네.', ko: '오늘부터 Gemini 4 Carbon의 API 요금이 두 배가 된다고 하네요.' },
-              { speaker: 'B', orig: 'ええ、単純作業は無料枠に回して、重要な推論だけ有料モデルを使う予定です。', read: '에에, 탄준 사교오와 무료오와쿠니 마와시테, 주우요오나 스이론다케 유우료오 모데루오 츠카우 요테이데스.', ko: '네, 단순 작업은 무료 티어로 돌리고 중요한 추론만 유료 모델을 쓸 예정입니다.' },
-              { speaker: 'A', orig: 'それにしても、メモリ半導体株の反発がすごいですね。', read: '소레니시테모, 메모리 한도오타이카부노 한파츠가 스고이데스네.', ko: '그나저나 메모리 반도체주의 반등이 대단하네요.' },
-              { speaker: 'B', orig: '金曜日の米雇用統計次第でまた動くので、油断できません。', read: '킨요오비노 베이 코요오토오케이 시다이데 마타 우고쿠노데, 유단 데키마센.', ko: '금요일 미국 고용보고서에 따라 또 움직일 테니 방심할 수 없습니다.' }
+              { speaker: 'A', origHtml: '<ruby>今日<rt>きょう</rt></ruby>からGemini 4 CarbonのAPI<ruby>料金<rt>りょうきん</rt></ruby>が<ruby>倍<rt>ばい</rt></ruby>になるそうですね。', pinyin: '', ko: '오늘부터 Gemini 4 Carbon의 API 요금이 두 배가 된다고 하네요.' },
+              { speaker: 'B', origHtml: 'ええ、<ruby>単純作業<rt>たんじゅんさぎょう</rt></ruby>は<ruby>無料枠<rt>むりょうわく</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>して、<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>推論<rt>すいろん</rt></ruby>だけ<ruby>有料<rt>ゆうりょう</rt></ruby>モデルを<ruby>使<rt>つか</rt></ruby>う<ruby>予定<rt>よてい</rt></ruby>です。', pinyin: '', ko: '네, 단순 작업은 무료 티어로 돌리고 중요한 추론만 유료 모델을 쓸 예정입니다.' },
+              { speaker: 'A', origHtml: 'それにしても、メモリ<ruby>半導体株<rt>はんどうたいかぶ</rt></ruby>の<ruby>反発<rt>はんぱつ</rt></ruby>がすごいですね。', pinyin: '', ko: '그나저나 메모리 반도체주의 반등이 대단하네요.' },
+              { speaker: 'B', origHtml: '<ruby>金曜日<rt>きんようび</rt></ruby>の<ruby>米雇用統計<rt>べいこようとうけい</rt></ruby><ruby>次第<rt>しだい</rt></ruby>でまた<ruby>動<rt>うご</rt></ruby>くので、<ruby>油断<rt>ゆだん</rt></ruby>できません。', pinyin: '', ko: '금요일 미국 고용보고서에 따라 또 움직일 테니 방심할 수 없습니다.' }
             ],
-            vocab: ['無料枠(むりょうわく) 무료 티어', '反発(はんぱつ) 반등', '油断できない(ゆだんできない) 방심할 수 없다']
+            vocab: [
+              { termHtml: '<ruby>無料枠<rt>むりょうわく</rt></ruby>', meaning: '무료 티어 · 무료 한도' },
+              { termHtml: '<ruby>反発<rt>はんぱつ</rt></ruby>', meaning: '주가·지수의 반등' },
+              { termHtml: '<ruby>油断<rt>ゆだん</rt></ruby>できない', meaning: '방심할 수 없다' }
+            ]
           }
         ],
         feature: {
@@ -746,16 +771,21 @@
             url: 'https://www.edupress.kr/news/articleView.html?idxno=30690'
           },
           {
-            category: '외국어 · 석간 중국어', badgeColor: '#0f766e', tag: '외국어',
+            category: '석간 중국어 · 병음(Pinyin)', badgeColor: '#0f766e', tag: '외국어',
             isLanguage: true,
-            langName: '오늘의 중국어 대화 (중국 PMI·AI 반도체)',
+            langType: 'zh',
+            langName: '오늘의 중국어 대화 — 아시아 반도체 반등 & 중국 PMI',
             lines: [
-              { speaker: 'A', orig: '今天亚洲半导体板块反弹得非常猛。', read: 'Jīntiān Yàzhōu bàndǎotǐ bǎnkuài fǎntán de fēicháng měng.', ko: '오늘 아시아 반도체 섹터가 정말 거세게 반등했네요.' },
-              { speaker: 'B', orig: '没错，中国11月制造业PMI也回升到了49.4。', read: 'Méicuò, Zhōngguó shíyī yuè zhìzàoyè PMI yě huíshēng dàole sìshíjiǔ diǎn sì.', ko: '맞아요, 중국 11월 제조업 PMI도 49.4로 소폭 반등했습니다.' },
-              { speaker: 'A', orig: '国产AI芯片和光模块龙头值得继续关注吗？', read: 'Guóchǎn AI xīnpiàn hé guāngmókuài lóngtóu zhídé jìxù guānzhù ma?', ko: '중국 국산 AI 칩과 광트랜시버 대장주는 계속 주목할 만할까요?' },
-              { speaker: 'B', orig: '长期有政策支持，但短期还是要注意美债收益率。', read: 'Chángqī yǒu zhèngcè zhīchí, dàn duǎnqī háishì yào zhùyì Měizhài shōuyìlǜ.', ko: '장기적으론 정책 지원이 있지만 단기적으론 미 국채금리를 조심해야 합니다.' }
+              { speaker: 'A', origHtml: '今天亚洲半导体板块反弹得非常猛。', pinyin: 'Jīntiān Yàzhōu bàndǎotǐ bǎnkuài fǎntán de fēicháng měng.', ko: '오늘 아시아 반도체 섹터가 정말 거세게 반등했네요.' },
+              { speaker: 'B', origHtml: '没错，中国11月制造业PMI也回升到了49.4。', pinyin: 'Méicuò, Zhōngguó shíyī yuè zhìzàoyè PMI yě huíshēng dàole sìshíjiǔ diǎn sì.', ko: '맞아요, 중국 11월 제조업 PMI도 49.4로 소폭 반등했습니다.' },
+              { speaker: 'A', origHtml: '国产AI芯片和光模块龙头值得继续关注吗？', pinyin: 'Guóchǎn AI xīnpiàn hé guāngmókuài lóngtóu zhídé jìxù guānzhù ma?', ko: '중국 국산 AI 칩과 광트랜시버 대장주는 계속 주목할 만할까요?' },
+              { speaker: 'B', origHtml: '长期有政策支持，但短期还是要注意美债收益率。', pinyin: 'Chángqī yǒu zhèngcè zhīchí, dàn duǎnqī háishì yào zhùyì Měizhài shōuyìlǜ.', ko: '장기적으론 정책 지원이 있지만 단기적으론 미 국채금리를 조심해야 합니다.' }
             ],
-            vocab: ['板块(bǎnkuài) 섹터/테마', '回升(huíshēng) 반등하다', '光模块(guāngmókuài) 광트랜시버']
+            vocab: [
+              { termHtml: '板块 <span class="font-mono-num text-xs text-muted">bǎnkuài</span>', meaning: '증시 섹터 · 테마' },
+              { termHtml: '回升 <span class="font-mono-num text-xs text-muted">huíshēng</span>', meaning: '반등하다 · 회복하다' },
+              { termHtml: '光模块 <span class="font-mono-num text-xs text-muted">guāngmókuài</span>', meaning: '광트랜시버 모듈' }
+            ]
           }
         ],
         feature: {
@@ -1033,7 +1063,7 @@
     }
 
     function applyTagVisibility() {
-      const sections = ['section-indices', 'section-hero', 'section-cartoons-all', 'section-six-news', 'section-feature', 'section-analysis', 'section-stocks', 'section-special', 'section-closing'];
+      const sections = ['section-indices', 'section-hero', 'section-cartoons-all', 'section-six-news', 'section-language', 'section-feature', 'section-analysis', 'section-stocks', 'section-special', 'section-closing'];
       sections.forEach(secId => {
         const el = document.getElementById(secId);
         if (!el) return;
@@ -1155,42 +1185,18 @@
     function renderSixNews() {
       const ed = getCurrentEdition();
       const grid = document.getElementById('six-news-grid');
-      const toggleBtn = document.getElementById('btn-toggle-lang-ko');
-      toggleBtn.textContent = state.showLangKo ? '외국어 해석 가리기' : '외국어 해석 보기';
 
-      let cards = ed.sixNews.slice();
-      if (['정치', '경제', '스포츠', '북한', '교육', '외국어'].includes(state.activeTag)) {
+      let cards = ed.sixNews.filter(c => !c.isLanguage);
+      if (['정치', '경제', '스포츠', '북한', '교육'].includes(state.activeTag)) {
         cards = cards.filter(c => c.tag === state.activeTag);
       }
 
-      grid.innerHTML = cards.map(card => {
-        if (card.isLanguage) {
-          return `
-            <article class="surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded text-white" style="background-color: ${card.badgeColor};">${card.category}</span>
-                  <span class="text-[11px] font-mono-num text-muted">DAILY DIALOGUE</span>
-                </div>
-                <h3 class="font-serif-kr font-bold text-base mb-3">${card.langName}</h3>
-                <div class="space-y-2.5">
-                  ${card.lines.map(l => `
-                    <div class="surface-subtle rounded-lg p-2.5 text-xs">
-                      <div class="font-bold leading-snug"><span class="text-crimson mr-1">${l.speaker}:</span>${l.orig}</div>
-                      <div class="font-mono-num text-[11px] text-muted mt-0.5">${l.read}</div>
-                      ${state.showLangKo ? `<div class="mt-1 font-medium" style="color: var(--accent-blue);">${l.ko}</div>` : ''}
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-              <div class="mt-3 pt-2.5 border-t flex items-center gap-1.5 flex-wrap" style="border-color: var(--border-main);">
-                ${card.vocab.map(v => `<span class="text-[11px] px-2 py-0.5 rounded surface-subtle font-medium">${v}</span>`).join('')}
-              </div>
-            </article>
-          `;
-        }
+      grid.innerHTML = cards.map((card, idx) => {
+        const spanClass = cards.length === 5
+          ? (idx < 2 ? 'md:col-span-3' : 'md:col-span-2')
+          : 'md:col-span-6';
         return `
-          <article class="surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+          <article class="${spanClass} surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded text-white" style="background-color: ${card.badgeColor};">${card.category}</span>
@@ -1205,6 +1211,59 @@
           </article>
         `;
       }).join('');
+
+      renderLanguageSection();
+    }
+
+    function renderLanguageSection() {
+      const ed = getCurrentEdition();
+      const langCard = ed.sixNews.find(c => c.isLanguage);
+      const toggleBtn = document.getElementById('btn-toggle-lang-ko');
+      toggleBtn.textContent = state.showLangKo ? '한국어 해석 가리기' : '한국어 해석 보기';
+      if (!langCard) return;
+
+      document.getElementById('lang-section-kicker').textContent = langCard.langType === 'jp'
+        ? 'DAILY JAPANESE · 조간 일본어 (후리가나)'
+        : 'DAILY CHINESE · 석간 중국어 (병음 Pinyin)';
+      document.getElementById('lang-section-title').textContent = langCard.langName;
+
+      const box = document.getElementById('language-container');
+      const isJp = langCard.langType === 'jp';
+
+      box.innerHTML = `
+        <div class="surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 space-y-3">
+            ${langCard.lines.map(l => `
+              <div class="surface-subtle rounded-xl p-3.5">
+                <div class="flex items-start gap-2.5">
+                  <span class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded text-white shrink-0 mt-1" style="background-color: ${l.speaker === 'A' ? 'var(--accent-crimson)' : 'var(--accent-blue)'};">${l.speaker}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="${isJp ? 'lang-line-jp text-base sm:text-lg' : 'text-base sm:text-lg leading-snug'} font-bold">${l.origHtml}</div>
+                    ${!isJp && l.pinyin ? `<div class="font-mono-num text-xs sm:text-sm font-semibold mt-1" style="color: var(--accent-crimson);">${l.pinyin}</div>` : ''}
+                    ${state.showLangKo ? `<div class="text-xs sm:text-sm text-muted mt-1.5">${l.ko}</div>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <aside class="lg:col-span-4 surface-subtle rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #0f766e;">오늘의 핵심 표현 3선</div>
+              <div class="space-y-2.5">
+                ${langCard.vocab.map(v => `
+                  <div class="surface-card rounded-lg p-3">
+                    <div class="${isJp ? 'lang-line-jp' : ''} text-sm sm:text-base font-bold">${v.termHtml}</div>
+                    <div class="text-xs text-muted mt-0.5">${v.meaning}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t text-[11px] text-muted leading-relaxed" style="border-color: var(--border-main);">
+              ${isJp ? '조간에는 일본어 한자 위 후리가나(ふりがな)로, 석간에는 중국어 간체 아래 병음(Pinyin)으로 자동 제공됩니다.' : '석간에는 중국어 병음(Pinyin)으로, 조간에는 일본어 후리가나(ふりがな)로 자동 제공됩니다.'}
+            </div>
+          </aside>
+        </div>
+      `;
     }
 
     function renderFeatureArticle() {

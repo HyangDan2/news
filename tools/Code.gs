@@ -5,9 +5,10 @@
 // Supported: YYYY-MM-DD-am.html / YYYY-MM-DD-pm.html, index.html, JPG/JPEG/PNG/WebP,
 // and optional archive.json with {editions:[{path,title,...}]} or an array.
 // Archive is rebuilt from actual edition paths; no source files are deleted.
-// Head meta is enforced at publish time: index.html gets the HD2Lab favicon / OG /
-// Twitter block and edition pages get at least the favicon links. Both injections are
-// idempotent, so a page that already carries the tags is uploaded byte-for-byte as is.
+// Head meta is enforced at publish time: index.html and every edition page get the HD2Lab
+// favicon / OG / Twitter block. Only og:url differs - the archive root for index.html and
+// the page's own URL for editions, so a shared edition unfurls with its own link. The
+// injection is idempotent: a page that already carries og:image is uploaded byte-for-byte.
 function installNewsTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'syncNewsToGitHub')
     .forEach(t => ScriptApp.deleteTrigger(t));
@@ -16,6 +17,7 @@ function installNewsTrigger() {
 
 // ---- HD2Lab head meta (identical to the block added to index.html in 4ffb39d) ----
 // Generated from index.html; keep in sync when the canonical block changes.
+var NEWS_SITE_URL = 'https://hyangdan2.github.io/news/';
 var NEWS_META_HEAD = [
   '  <!-- SEO / Share (HD2Lab) -->',
   '  <meta name="description" content="미국·유럽 증시 종목 심층분석, AI 신기술·쌀먹 루트, 1930s 시사만평을 조간 06:05·석간 18:30 두 판으로 정리해 일자·시간대별로 보관하는 데일리 뉴스 아카이브입니다." />'
@@ -44,6 +46,14 @@ var NEWS_SHARE_META = [
   '  <meta name="twitter:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />'
 ];
 
+// Share block for one page. Same lines as the canonical index.html block, with og:url
+// pointed at that page (archive root when no url is given).
+function newsShareMeta(ogUrl) {
+  const url = ogUrl || NEWS_SITE_URL;
+  return NEWS_SHARE_META.map(line => /property="og:url"/.test(line)
+    ? '  <meta property="og:url" content="' + url + '" />' : line);
+}
+
 // Insert the given head lines after <title>…</title> (or before </head> as a fallback).
 // Blank lines around the inserted block are normalized so re-insertion is byte-stable,
 // and the file's own line ending (LF or CRLF) is kept.
@@ -63,9 +73,10 @@ function insertNewsHeadLines(html, lines) {
 }
 
 // Idempotent favicon / share meta injection.
-// share=true (index.html): full block (description + icons + OG + Twitter).
-// share=false (edition pages): favicon links only, because og:url must stay the archive root.
-function ensureNewsHeadMeta(html, share) {
+// share=true: full block (description + icons + OG + Twitter), with og:url = ogUrl when
+// given (an edition's own address) and the archive root otherwise (index.html).
+// share=false: favicon links only. Pages that already carry og:image are left alone.
+function ensureNewsHeadMeta(html, share, ogUrl) {
   if (typeof html !== 'string' || html.indexOf('<head') < 0) return html;
   const hasFavicon = /assets\/favicon\.svg/i.test(html);
   const hasShare = /property\s*=\s*["']og:image["']/i.test(html);
@@ -73,7 +84,7 @@ function ensureNewsHeadMeta(html, share) {
   if (share && !hasShare) {
     lines = lines.concat(NEWS_META_HEAD);
     if (!hasFavicon) lines = lines.concat(NEWS_FAVICON_LINKS);
-    lines = lines.concat(NEWS_SHARE_META);
+    lines = lines.concat(newsShareMeta(ogUrl));
   } else if (!hasFavicon) {
     lines = lines.concat(NEWS_FAVICON_LINKS);
   }
@@ -149,8 +160,10 @@ function syncNewsToGitHub() {
         manifest(blob.getDataAsString('UTF-8')).forEach((value,key)=>metadata.set(key,value));
       } else if (item.path==='index.html' || item.path.startsWith('editions/')) {
         // Keep favicon / OG tags on the published page regardless of the Drive source.
+        // og:url names the page itself, so a shared edition unfurls with its own link.
         const html=blob.getDataAsString('UTF-8');
-        const patched=ensureNewsHeadMeta(html, item.path==='index.html');
+        const ogUrl=item.path==='index.html' ? NEWS_SITE_URL : NEWS_SITE_URL + item.path;
+        const patched=ensureNewsHeadMeta(html, true, ogUrl);
         if (patched===html) stage(item.path,blob.getBytes());
         else stage(item.path,Utilities.newBlob(patched,'text/html',item.file.getName()).getBytes());
       } else stage(item.path,blob.getBytes());

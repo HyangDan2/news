@@ -7,8 +7,14 @@
 // Archive is rebuilt from actual edition paths; no source files are deleted.
 // Head meta is enforced at publish time: index.html and every edition page get the HD2Lab
 // favicon / OG / Twitter block. Only og:url differs - the archive root for index.html and
-// the page's own URL for editions, so a shared edition unfurls with its own link. The
-// injection is idempotent: a page that already carries og:image is uploaded byte-for-byte.
+// the page's own URL for editions, so a shared edition unfurls with its own link. og:title
+// and twitter:title always open with the page's date, time and slot:
+//   editions/YYYY-MM-DD-am.html -> [YYYY-MM-DD 06:05 조간] THE GLOBAL BRIEF — 오늘의 데일리 뉴스
+//   editions/YYYY-MM-DD-pm.html -> [YYYY-MM-DD 18:30 석간] THE GLOBAL BRIEF — 오늘의 데일리 뉴스
+//   index.html -> the same shape, from the newest edition the page carries, else the KST clock
+// (before noon 06:05 조간, from noon 18:30 석간). The injection is idempotent, and a page that
+// already carries the share block is not left untouched: its og:title / twitter:title /
+// og:url are rewritten to the current rule, so a republish never keeps a stale title.
 function installNewsTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'syncNewsToGitHub')
     .forEach(t => ScriptApp.deleteTrigger(t));
@@ -18,6 +24,12 @@ function installNewsTrigger() {
 // ---- HD2Lab head meta (identical to the block added to index.html in 4ffb39d) ----
 // Generated from index.html; keep in sync when the canonical block changes.
 var NEWS_SITE_URL = 'https://hyangdan2.github.io/news/';
+var NEWS_TITLE_SUFFIX = 'THE GLOBAL BRIEF — 오늘의 데일리 뉴스';
+var NEWS_DEFAULT_TITLE = 'THE GLOBAL BRIEF — 조간·석간 통합 데일리 뉴스 아카이브';
+var NEWS_SLOT_TIME = {am: '06:05', pm: '18:30'};
+var NEWS_SLOT_LABEL = {am: '조간', pm: '석간'};
+var NEWS_SLOT_CUTOFF_HOUR = 12;           // KST: before noon 조간, from noon 석간
+var NEWS_KST_OFFSET_MINUTES = 9 * 60;
 var NEWS_META_HEAD = [
   '  <!-- SEO / Share (HD2Lab) -->',
   '  <meta name="description" content="미국·유럽 증시 종목 심층분석, AI 신기술·쌀먹 루트, 1930s 시사만평을 조간 06:05·석간 18:30 두 판으로 정리해 일자·시간대별로 보관하는 데일리 뉴스 아카이브입니다." />'
@@ -45,13 +57,120 @@ var NEWS_SHARE_META = [
   '  <meta name="twitter:description" content="미국·유럽 증시 종목 심층분석 · AI 신기술·쌀먹 루트 · 1930s 시사만평 통합판. 조간 06:05 · 석간 18:30 KST." />',
   '  <meta name="twitter:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />'
 ];
+// The lines a republish rewrites in place (they carry the page's date/time/slot and URL).
+var NEWS_DYNAMIC_META_KEYS = ['og:title', 'twitter:title', 'og:url'];
+
+function newsPad2(n) {
+  return (n < 10 ? '0' : '') + n;
+}
+
+// Wall-clock parts in KST, whatever timezone the script project runs in.
+function newsKstParts(when) {
+  const ms = (when && typeof when.getTime === 'function' ? when.getTime() : Date.now()) +
+    NEWS_KST_OFFSET_MINUTES * 60000;
+  const d = new Date(ms);
+  return {
+    date: d.getUTCFullYear() + '-' + newsPad2(d.getUTCMonth() + 1) + '-' + newsPad2(d.getUTCDate()),
+    hour: d.getUTCHours(),
+    minute: d.getUTCMinutes()
+  };
+}
+
+function newsSlotAtHour(hour) {
+  return hour < NEWS_SLOT_CUTOFF_HOUR ? 'am' : 'pm';
+}
+
+// [YYYY-MM-DD HH:MM 조간/석간] THE GLOBAL BRIEF — 오늘의 데일리 뉴스
+function newsShareTitle(date, slot) {
+  const key = slot === 'am' ? 'am' : 'pm';
+  return '[' + date + ' ' + NEWS_SLOT_TIME[key] + ' ' + NEWS_SLOT_LABEL[key] + '] ' + NEWS_TITLE_SUFFIX;
+}
+
+// Share title for a queue path: an edition names its own date and slot.
+function newsEditionTitle(path) {
+  const m = /(\d{4}-\d{2}-\d{2})-(am|pm)\.html$/i.exec(String(path || ''));
+  return m ? newsShareTitle(m[1], m[2].toLowerCase()) : NEWS_DEFAULT_TITLE;
+}
+
+// The edition an archive index page is currently showing, in order of trust:
+//   1. an explicit marker, data-edition="2026-12-01-pm" (also data-news-edition)
+//   2. the newest entry of the page's own EDITIONS data ({id: 'YYYY-MM-DD-am|pm', date, slot})
+//   3. the page's updatedAt timestamp, read in KST
+//   4. the KST clock: 06:05 조간 before noon, 18:30 석간 from noon
+function newsIndexEdition(html, now) {
+  const src = typeof html === 'string' ? html : '';
+  let m = /data-(?:news-)?edition\s*=\s*["'](\d{4}-\d{2}-\d{2})-(am|pm)["']/i.exec(src);
+  if (m) return {date: m[1], slot: m[2].toLowerCase(), source: 'marker'};
+  const re = /id\s*:\s*["'](\d{4}-\d{2}-\d{2})-(am|pm)["']/gi;
+  let best = null;
+  while ((m = re.exec(src))) {
+    const slot = m[2].toLowerCase();
+    const rank = m[1] + (slot === 'pm' ? '1' : '0');
+    if (!best || rank > best.rank) best = {rank: rank, date: m[1], slot: slot};
+  }
+  if (best) return {date: best.date, slot: best.slot, source: 'editions'};
+  m = /updatedAt\s*:\s*["']([^"']+)["']/i.exec(src);
+  if (m) {
+    const t = new Date(m[1]);
+    if (!isNaN(t.getTime())) {
+      const kst = newsKstParts(t);
+      return {date: kst.date, slot: newsSlotAtHour(kst.hour), source: 'updatedAt'};
+    }
+  }
+  const kst = newsKstParts(now);
+  return {date: kst.date, slot: newsSlotAtHour(kst.hour), source: 'clock'};
+}
+
+function newsIndexTitle(html, now) {
+  const edition = newsIndexEdition(html, now);
+  return newsShareTitle(edition.date, edition.slot);
+}
+
+function newsEscapeAttr(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 // Share block for one page. Same lines as the canonical index.html block, with og:url
-// pointed at that page (archive root when no url is given).
-function newsShareMeta(ogUrl) {
+// pointed at that page (archive root when no url is given) and the date/time/slot title
+// in og:title and twitter:title.
+function newsShareMeta(ogUrl, title) {
   const url = ogUrl || NEWS_SITE_URL;
-  return NEWS_SHARE_META.map(line => /property="og:url"/.test(line)
-    ? '  <meta property="og:url" content="' + url + '" />' : line);
+  const text = newsEscapeAttr(title || NEWS_DEFAULT_TITLE);
+  return NEWS_SHARE_META.map(line => {
+    if (/property="og:title"/.test(line)) return '  <meta property="og:title" content="' + text + '" />';
+    if (/property="og:url"/.test(line)) return '  <meta property="og:url" content="' + url + '" />';
+    if (/name="twitter:title"/.test(line)) return '  <meta name="twitter:title" content="' + text + '" />';
+    return line;
+  });
+}
+
+function newsMetaTagPattern(key) {
+  return new RegExp('<meta\\b[^>]*\\b(?:property|name)\\s*=\\s*["\']' + key + '["\'][^>]*>', 'i');
+}
+
+function newsMetaLine(block, key) {
+  const re = new RegExp('(?:property|name)="' + key + '"');
+  for (let i = 0; i < block.length; i++) if (re.test(block[i])) return block[i];
+  return null;
+}
+
+// Point one existing meta tag at its current value. Returns null when the page has no
+// such tag, so the caller can add it.
+function newsSetMetaTag(html, key, line) {
+  const m = newsMetaTagPattern(key).exec(html);
+  if (!m) return null;
+  return html.slice(0, m.index) + line.replace(/^[ \t]+/, '') + html.slice(m.index + m[0].length);
+}
+
+function newsInsertMetaLine(html, line, afterKey) {
+  const nl = /\r\n/.test(html) ? '\r\n' : '\n';
+  const anchor = newsMetaTagPattern(afterKey || 'og:image').exec(html);
+  if (anchor) {
+    const at = anchor.index + anchor[0].length;
+    return html.slice(0, at) + nl + line + html.slice(at);
+  }
+  return insertNewsHeadLines(html, [line]);
 }
 
 // Insert the given head lines after <title>…</title> (or before </head> as a fallback).
@@ -72,23 +191,37 @@ function insertNewsHeadLines(html, lines) {
   return html.slice(0, head.index).replace(/[ \t\r\n]*$/, '') + nl + body + nl + rest;
 }
 
-// Idempotent favicon / share meta injection.
-// share=true: full block (description + icons + OG + Twitter), with og:url = ogUrl when
-// given (an edition's own address) and the archive root otherwise (index.html).
-// share=false: favicon links only. Pages that already carry og:image are left alone.
-function ensureNewsHeadMeta(html, share, ogUrl) {
+// Idempotent favicon / share meta injection and share-title refresh.
+// share=true: full block (description + icons + OG + Twitter), og:url = ogUrl when given
+// (an edition's own address) and the archive root otherwise, the title's date/time/slot
+// prefix from `title`. A page that already carries the share block keeps its place; only
+// og:title / twitter:title / og:url are rewritten, so re-uploading a page with older meta
+// updates it instead of leaving the stale title behind.
+// share=false: favicon links only.
+function ensureNewsHeadMeta(html, share, ogUrl, title) {
   if (typeof html !== 'string' || html.indexOf('<head') < 0) return html;
   const hasFavicon = /assets\/favicon\.svg/i.test(html);
   const hasShare = /property\s*=\s*["']og:image["']/i.test(html);
-  let lines = [];
-  if (share && !hasShare) {
-    lines = lines.concat(NEWS_META_HEAD);
+  if (!share) return hasFavicon ? html : insertNewsHeadLines(html, NEWS_FAVICON_LINKS);
+  const block = newsShareMeta(ogUrl, title);
+  if (!hasShare) {
+    let lines = NEWS_META_HEAD.slice();
     if (!hasFavicon) lines = lines.concat(NEWS_FAVICON_LINKS);
-    lines = lines.concat(newsShareMeta(ogUrl));
-  } else if (!hasFavicon) {
-    lines = lines.concat(NEWS_FAVICON_LINKS);
+    return insertNewsHeadLines(html, lines.concat(block));
   }
-  return lines.length ? insertNewsHeadLines(html, lines) : html;
+  let out = html;
+  let afterKey = 'og:image';
+  NEWS_DYNAMIC_META_KEYS.forEach(key => {
+    const line = newsMetaLine(block, key);
+    const updated = newsSetMetaTag(out, key, line);
+    if (updated !== null) {
+      out = updated;
+    } else {
+      out = newsInsertMetaLine(out, line, afterKey);
+      afterKey = key;
+    }
+  });
+  return out;
 }
 
 function syncNewsToGitHub() {
@@ -154,16 +287,22 @@ function syncNewsToGitHub() {
       const old=api('get','/git/blobs/'+known.get('archive.json'));
       metadata=manifest(Utilities.newBlob(Utilities.base64Decode(old.content.replace(/\s/g,''))).getDataAsString('UTF-8'));
     }
+    // One batch shares one clock, so index.html and its editions agree on "now".
+    const now=new Date();
     for (const item of queue) {
       const blob=item.file.getBlob();
       if (item.path==='archive.json') {
         manifest(blob.getDataAsString('UTF-8')).forEach((value,key)=>metadata.set(key,value));
       } else if (item.path==='index.html' || item.path.startsWith('editions/')) {
         // Keep favicon / OG tags on the published page regardless of the Drive source.
-        // og:url names the page itself, so a shared edition unfurls with its own link.
+        // og:url names the page itself, so a shared edition unfurls with its own link, and
+        // the share title opens with the page's own date, time and slot: an edition's name
+        // for editions/YYYY-MM-DD-am|pm.html, the newest edition the page carries for
+        // index.html (KST clock when the page names none).
         const html=blob.getDataAsString('UTF-8');
         const ogUrl=item.path==='index.html' ? NEWS_SITE_URL : NEWS_SITE_URL + item.path;
-        const patched=ensureNewsHeadMeta(html, true, ogUrl);
+        const title=item.path==='index.html' ? newsIndexTitle(html, now) : newsEditionTitle(item.path);
+        const patched=ensureNewsHeadMeta(html, true, ogUrl, title);
         if (patched===html) stage(item.path,blob.getBytes());
         else stage(item.path,Utilities.newBlob(patched,'text/html',item.file.getName()).getBytes());
       } else stage(item.path,blob.getBytes());

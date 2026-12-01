@@ -105,6 +105,16 @@ test('index title follows the newest edition the page carries', () => {
   assert.equal(gs('newsIndexTitle')(amOnly, now), '[2026-12-01 06:05 조간] ' + SUFFIX);
 });
 
+test('index title also reads literal edition links', () => {
+  const html = '<ul>' +
+    '<li><a href="/news/editions/2026-12-01-am.html">조간</a></li>' +
+    '<li><a href="/news/editions/2026-12-01-pm.html">석간</a></li>' +
+    '<li><a href="/news/editions/2026-11-30-pm.html">어제</a></li>' +
+    '</ul>';
+  assert.equal(gs('newsIndexTitle')(html, new Date('2026-12-04T09:00:00+09:00')),
+    '[2026-12-01 18:30 석간] ' + SUFFIX);
+});
+
 test('index title prefers an explicit edition marker', () => {
   const html = '<html><head></head><body data-edition="2026-12-02-am">' +
     "<script>const EDITIONS = [{ id: '2026-11-01-pm' }];</script></body></html>";

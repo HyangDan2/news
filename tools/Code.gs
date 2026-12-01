@@ -94,20 +94,24 @@ function newsEditionTitle(path) {
 
 // The edition an archive index page is currently showing, in order of trust:
 //   1. an explicit marker, data-edition="2026-12-01-pm" (also data-news-edition)
-//   2. the newest entry of the page's own EDITIONS data ({id: 'YYYY-MM-DD-am|pm', date, slot})
+//   2. the newest edition the page names, either as EDITIONS data ({id: 'YYYY-MM-DD-am|pm'})
+//      or as a literal editions/YYYY-MM-DD-am|pm.html link
 //   3. the page's updatedAt timestamp, read in KST
 //   4. the KST clock: 06:05 조간 before noon, 18:30 석간 from noon
 function newsIndexEdition(html, now) {
   const src = typeof html === 'string' ? html : '';
   let m = /data-(?:news-)?edition\s*=\s*["'](\d{4}-\d{2}-\d{2})-(am|pm)["']/i.exec(src);
   if (m) return {date: m[1], slot: m[2].toLowerCase(), source: 'marker'};
-  const re = /id\s*:\s*["'](\d{4}-\d{2}-\d{2})-(am|pm)["']/gi;
   let best = null;
-  while ((m = re.exec(src))) {
-    const slot = m[2].toLowerCase();
-    const rank = m[1] + (slot === 'pm' ? '1' : '0');
-    if (!best || rank > best.rank) best = {rank: rank, date: m[1], slot: slot};
-  }
+  [/id\s*:\s*["'](\d{4}-\d{2}-\d{2})-(am|pm)["']/gi,
+   /editions\/(\d{4}-\d{2}-\d{2})-(am|pm)\.html/gi].forEach(re => {
+    let hit;
+    while ((hit = re.exec(src))) {
+      const slot = hit[2].toLowerCase();
+      const rank = hit[1] + (slot === 'pm' ? '1' : '0');
+      if (!best || rank > best.rank) best = {rank: rank, date: hit[1], slot: slot};
+    }
+  });
   if (best) return {date: best.date, slot: best.slot, source: 'editions'};
   m = /updatedAt\s*:\s*["']([^"']+)["']/i.exec(src);
   if (m) {

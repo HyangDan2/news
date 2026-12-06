@@ -228,6 +228,34 @@ function ensureNewsHeadMeta(html, share, ogUrl, title) {
   return out;
 }
 
+// The current News template renders the same ed.cartoons in its hero tabs and
+// in a second gallery. Keep the hero, its modal, and its source links. Only
+// normalize recognized legacy pages; don't remove an independent gallery from
+// a different template, or remove markup without removing its render call.
+function newsKeepSingleCartoonView(html) {
+  if (typeof html !== 'string' ||
+      !/id=["']hero-cartoon-tabs["']/.test(html) ||
+      !/id=["']hero-cartoon-frame["']/.test(html)) return html;
+
+  const gallery = /^[ \t]*(?:<!--[^\r\n]*-->[ \t]*\r?\n[ \t]*)?<section\b[^>]*\bid=["']section-cartoons-all["'][^>]*>[\s\S]*?<\/section>[ \t]*\r?\n/gm;
+  const renderer = /^([ \t]*)function renderCartoonGallery\(\)[ \t]*\{[\s\S]*?^\1\}[ \t]*\r?\n/gm;
+  const call = /^[ \t]*renderCartoonGallery\(\);[ \t]*\r?\n/gm;
+  const sectionsEntry = /(['"])section-cartoons-all\1[ \t]*,[ \t]*/g;
+  const sections = html.match(gallery) || [];
+  const renderers = html.match(renderer) || [];
+  const calls = html.match(call) || [];
+  if (sections.length !== 1 || renderers.length !== 1 || calls.length !== 1 ||
+      !/id=["']cartoons-grid["']/.test(sections[0]) ||
+      !/getElementById\(['"]cartoons-grid['"]\)/.test(renderers[0]) ||
+      !/ed\.cartoons\.map\(/.test(html)) return html;
+
+  return html.replace(gallery, '').replace(renderer, '').replace(call, '').replace(sectionsEntry, '');
+}
+
+function prepareNewsHtml(html, ogUrl, title) {
+  return ensureNewsHeadMeta(newsKeepSingleCartoonView(html), true, ogUrl, title);
+}
+
 function syncNewsToGitHub() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
@@ -306,7 +334,7 @@ function syncNewsToGitHub() {
         const html=blob.getDataAsString('UTF-8');
         const ogUrl=item.path==='index.html' ? NEWS_SITE_URL : NEWS_SITE_URL + item.path;
         const title=item.path==='index.html' ? newsIndexTitle(html, now) : newsEditionTitle(item.path);
-        const patched=ensureNewsHeadMeta(html, true, ogUrl, title);
+        const patched=prepareNewsHtml(html, ogUrl, title);
         if (patched===html) stage(item.path,blob.getBytes());
         else stage(item.path,Utilities.newBlob(patched,'text/html',item.file.getName()).getBytes());
       } else stage(item.path,blob.getBytes());

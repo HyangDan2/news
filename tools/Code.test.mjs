@@ -230,3 +230,64 @@ test('live index.html carries the newest edition title', () => {
   assert.equal(metaContent(html, 'twitter:title'), title);
   assert.equal(metaContent(html, 'og:url'), SITE);
 });
+
+const LEGACY_CARTOONS = [
+  '<!DOCTYPE html>', '<head><title>News</title></head>', '<body>',
+  '  <figure><div id="hero-cartoon-tabs"></div><div id="hero-cartoon-frame"></div></figure>',
+  '  <!-- duplicate cartoon gallery -->',
+  '  <section id="section-cartoons-all">',
+  '    <div id="cartoons-grid"></div>',
+  '  </section>',
+  '  <section id="section-six-news">KEEP</section>',
+  '  <script>',
+  "    const sections = ['section-hero', 'section-cartoons-all', 'section-six-news'];",
+  '    function renderHero() { return ed.cartoons.map(c => c); }',
+  '    function renderCartoonGallery() {',
+  "      const grid = document.getElementById('cartoons-grid');",
+  '      grid.innerHTML = ed.cartoons.map(c => c);',
+  '    }',
+  '    function renderAll() {',
+  '      renderHero();',
+  '      renderCartoonGallery();',
+  '      renderSixNews();',
+  '    }',
+  '  </script>', '</body>', ''
+].join('\n');
+
+test('publisher keeps hero tabs and removes the duplicate gallery and renderer', () => {
+  const patched = gs('prepareNewsHtml')(LEGACY_CARTOONS, SITE, 'Edition');
+  assert.match(patched, /id="hero-cartoon-tabs"/);
+  assert.match(patched, /id="hero-cartoon-frame"/);
+  assert.match(patched, /id="section-six-news">KEEP/);
+  assert.match(patched, /renderSixNews\(\);/);
+  assert.doesNotMatch(patched, /section-cartoons-all|cartoons-grid|renderCartoonGallery|duplicate cartoon gallery/);
+  assert.equal(metaContent(patched, 'og:title'), 'Edition');
+  assert.equal(gs('prepareNewsHtml')(patched, SITE, 'Edition'), patched);
+});
+
+test('normalizer preserves unrelated, changed, and ambiguous templates', () => {
+  const fn = gs('newsKeepSingleCartoonView');
+  for (const html of [
+    BARE_PAGE,
+    LEGACY_CARTOONS.replace('id="hero-cartoon-tabs"', 'id="other-tabs"'),
+    LEGACY_CARTOONS.replace('renderCartoonGallery();', 'renderCartoonGalleryNew();'),
+    LEGACY_CARTOONS.replace('      renderCartoonGallery();', '      renderCartoonGallery();\n      renderCartoonGallery();')
+  ]) assert.equal(fn(html), html);
+});
+
+test('legacy CRLF input stays CRLF', () => {
+  const html = LEGACY_CARTOONS.replaceAll('\n', '\r\n');
+  const patched = gs('newsKeepSingleCartoonView')(html);
+  assert.notEqual(patched, html);
+  assert.doesNotMatch(patched, /(?<!\r)\n/);
+});
+
+test('all served editions retain the single hero cartoon UI', () => {
+  for (const file of ['index.html', ...readdirSync(path.join(root, 'editions')).map(name => 'editions/' + name)]) {
+    const html = readFileSync(path.join(root, file), 'utf8');
+    assert.equal((html.match(/id="hero-cartoon-tabs"/g) || []).length, 1, file);
+    assert.match(html, /id="hero-cartoon-frame"/, file);
+    assert.match(html, /id="cartoon-modal"/, file);
+    assert.doesNotMatch(html, /section-cartoons-all|cartoons-grid|renderCartoonGallery/, file);
+  }
+});

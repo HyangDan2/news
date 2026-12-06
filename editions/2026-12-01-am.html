@@ -247,17 +247,6 @@
       </figure>
     </section>
 
-    <!-- 4대 분야 시사만평 전체 갤러리 (정치 · 경제 · 스포츠 · 북한) -->
-    <section id="section-cartoons-all" class="mb-7" data-tags="정치,경제,스포츠,북한,시사만평">
-      <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-crimson">1930S WOODCUT SATIRE GALLERY</span>
-          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">오늘의 4대 분야 시사만평 — 정치 · 경제 · 스포츠 · 북한</h2>
-        </div>
-        <span class="text-xs text-muted">각 만평을 클릭하면 고화질로 확대됩니다</span>
-      </div>
-      <div id="cartoons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    </section>
 
     <!-- 주요 뉴스 5대 데스크 (정치 · 경제 · 스포츠 · 북한 · 교육 — 균형 2+3 그리드) -->
     <section id="section-six-news" class="mb-7" data-tags="정치,경제,스포츠,북한,교육">
@@ -1064,7 +1053,7 @@
     }
 
     function applyTagVisibility() {
-      const sections = ['section-indices', 'section-hero', 'section-cartoons-all', 'section-six-news', 'section-language', 'section-feature', 'section-analysis', 'section-stocks', 'section-special', 'section-closing'];
+      const sections = ['section-indices', 'section-hero', 'section-six-news', 'section-language', 'section-feature', 'section-analysis', 'section-stocks', 'section-special', 'section-closing'];
       sections.forEach(secId => {
         const el = document.getElementById(secId);
         if (!el) return;
@@ -1149,39 +1138,6 @@
       srcLink.textContent = `${currentC.sourceLabel} ↗`;
     }
 
-    function renderCartoonGallery() {
-      const ed = getCurrentEdition();
-      const grid = document.getElementById('cartoons-grid');
-      grid.innerHTML = ed.cartoons.map((c, idx) => `
-        <article class="cartoon-tile surface-card rounded-xl p-3.5 cursor-pointer flex flex-col justify-between" data-gallery-idx="${idx}">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded text-white" style="background-color: var(--accent-crimson);">${c.category} 만평</span>
-              <span class="text-[10px] font-mono-num text-muted">1930s WOODCUT</span>
-            </div>
-            <div class="vintage-frame rounded overflow-hidden mb-2.5">
-              <img src="${c.img}" alt="${c.category} 시사만평" class="w-full h-auto block object-cover" />
-            </div>
-            <h3 class="font-serif-kr font-bold text-sm leading-snug mb-1">${c.title}</h3>
-            <p class="text-xs text-muted leading-relaxed">${c.caption}</p>
-          </div>
-          <div class="mt-2.5 pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border-main);">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent-blue);" data-stop-prop="true">${c.sourceLabel} ↗</a>
-            <span class="text-muted">확대</span>
-          </div>
-        </article>
-      `).join('');
-
-      grid.querySelectorAll('a[data-stop-prop="true"]').forEach(a => {
-        a.addEventListener('click', (e) => e.stopPropagation());
-      });
-      grid.querySelectorAll('.cartoon-tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          const idx = Number(tile.getAttribute('data-gallery-idx'));
-          openCartoonModal(ed.cartoons[idx]);
-        });
-      });
-    }
 
     function renderSixNews() {
       const ed = getCurrentEdition();
@@ -1657,7 +1613,6 @@
       renderDDays();
       renderIndices();
       renderHero();
-      renderCartoonGallery();
       renderSixNews();
       renderFeatureArticle();
       renderDebateAndChart();

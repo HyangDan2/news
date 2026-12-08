@@ -1,6 +1,12 @@
 {
   "editions": [
     {
+      "title": "2026-12-08 PM",
+      "path": "editions/2026-12-08-pm.html",
+      "date": "2026-12-08",
+      "slot": "pm"
+    },
+    {
       "title": "2026-12-08 AM",
       "path": "editions/2026-12-08-am.html",
       "date": "2026-12-08",

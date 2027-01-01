@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GLOBAL BRIEF — 조간·석간 통합 데일리 뉴스 아카이브</title>
+
+  <!-- SEO / Share (HD2Lab) -->
+  <meta name="description" content="미국·유럽 증시 종목 심층분석, AI 신기술·쌀먹 루트, 1930s 시사만평을 조간 06:05·석간 18:30 두 판으로 정리해 일자·시간대별로 보관하는 데일리 뉴스 아카이브입니다." />
+  <link rel="icon" type="image/svg+xml" href="/news/assets/favicon.svg?v=20261201" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/news/assets/favicon-32x32.png?v=20261201" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/news/assets/apple-touch-icon.png?v=20261201" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HD2Lab" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="[2027-01-01 18:30 석간] THE GLOBAL BRIEF — 오늘의 데일리 뉴스" />
+  <meta property="og:description" content="미국·유럽 증시 종목 심층분석 · AI 신기술·쌀먹 루트 · 1930s 시사만평 통합판. 조간 06:05, 석간 18:30 KST — 두 판을 한 아카이브에 모았습니다." />
+  <meta property="og:url" content="https://hyangdan2.github.io/news/editions/2027-01-01-pm.html" />
+  <meta property="og:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />
+  <meta property="og:image:secure_url" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HD2Lab THE GLOBAL BRIEF — Two editions, one archive. 조간 06:05·석간 18:30 KST 데일리 뉴스 아카이브." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2027-01-01 18:30 석간] THE GLOBAL BRIEF — 오늘의 데일리 뉴스" />
+  <meta name="twitter:description" content="미국·유럽 증시 종목 심층분석 · AI 신기술·쌀먹 루트 · 1930s 시사만평 통합판. 조간 06:05 · 석간 18:30 KST." />
+  <meta name="twitter:image" content="https://hyangdan2.github.io/news/assets/og-image.png?v=20261201" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f7f4ec;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efebe0;
+      --bg-chip: #e8e2d3;
+      --text-main: #171614;
+      --text-muted: #57534e;
+      --border-main: #dcd5c5;
+      --border-strong: #171614;
+      --accent-crimson: #b91c1c;
+      --accent-blue: #1d4ed8;
+      --accent-green: #15803d;
+      --accent-amber: #b45309;
+      --shadow-card: 0 2px 10px rgba(23, 22, 20, 0.05);
+    }
+    html.dark {
+      --bg-page: #0c1118;
+      --bg-surface: #141b26;
+      --bg-subtle: #1c2533;
+      --bg-chip: #232f42;
+      --text-main: #edf2f7;
+      --text-muted: #94a3b8;
+      --border-main: #263245;
+      --border-strong: #cbd5e1;
+      --accent-crimson: #f87171;
+      --accent-blue: #60a5fa;
+      --accent-green: #4ade80;
+      --accent-amber: #fbbf24;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+    }
+    .font-serif-kr { font-family: 'Noto Serif KR', Georgia, serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-main);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.16s ease;
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+    }
+    .masthead-rule {
+      border-top: 3px double var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .text-muted { color: var(--text-muted); }
+    .text-crimson { color: var(--accent-crimson); }
+    .text-up { color: var(--accent-green); }
+    .text-down { color: var(--accent-crimson); }
+    .chip-btn {
+      background-color: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid var(--border-main);
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--accent-crimson); }
+    .chip-btn.active {
+      background-color: var(--text-main);
+      color: var(--bg-page);
+      border-color: var(--text-main);
+    }
+    .stock-card:hover, .cartoon-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+    .vintage-frame {
+      border: 2px solid var(--border-strong);
+      padding: 5px;
+      background: #f5f1e6;
+    }
+    html.dark .vintage-frame {
+      background: #e9e4d7;
+      border-color: #475569;
+    }
+    .toast-enter { animation: toastSlideUp 0.22s ease forwards; }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ruby { ruby-position: over; }
+    rt {
+      font-size: 0.62em;
+      color: var(--accent-crimson);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .lang-line-jp { line-height: 2.35; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Top Utility Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent); border-bottom: 1px solid var(--border-main);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="edition-badge-top" class="inline-flex items-center px-2 py-0.5 text-xs font-bold tracking-wider uppercase rounded" style="background-color: var(--accent-crimson); color: #ffffff;">조간 AM</span>
+        <span id="masthead-date-top" class="text-xs sm:text-sm font-mono-num text-muted truncate">2026.12.01 (화) 06:05 KST</span>
+      </div>
+
+      <!-- Right Controls: Archive + Light/Dark Toggle (Pages 배포 버튼 제거됨) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-archive" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" title="일자·시간대별 아카이브">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">아카이브</span>
+        </button>
+        <button id="btn-theme-toggle" type="button" aria-label="라이트/다크 모드 전환" class="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border transition-colors" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-main);">
+          <span id="theme-icon" class="inline-flex items-center"></span>
+          <span id="theme-label">다크</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
+    <!-- Masthead Banner -->
+    <section class="text-center pb-4">
+      <div class="text-[11px] font-mono-num uppercase tracking-[0.22em] text-muted mb-1">DAILY GLOBAL MARKETS · AI INTELLIGENCE · 4-PANEL SATIRE · BRIEFING</div>
+      <h1 class="font-serif-kr text-3xl sm:text-5xl font-black tracking-tight">THE GLOBAL BRIEF</h1>
+      <p id="masthead-subtitle" class="text-xs sm:text-sm text-muted mt-1.5"></p>
+
+      <!-- Edition Switcher Bar -->
+      <div class="masthead-rule mt-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-lg p-0.5 surface-subtle" role="tablist" aria-label="조간 석간 선택">
+          <button id="tab-am" type="button" role="tab" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all">☀️ 조간 (미·유럽·AI·일본어)</button>
+          <button id="tab-pm" type="button" role="tab" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all">🌙 석간 (한·중·일·중국어)</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="edition-select" class="sr-only">발행 호 선택</label>
+          <select id="edition-select" class="text-xs sm:text-sm font-mono-num font-semibold rounded-lg px-2.5 py-1.5 border" style="background-color: var(--bg-surface); border-color: var(--border-main); color: var(--text-main);"></select>
+          <button id="btn-watchlist-only" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
+            <span>★ 관심종목</span>
+            <span id="watchlist-count" class="font-mono-num px-1.5 py-0.2 rounded-full text-[11px]" style="background-color: var(--bg-surface);">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D-Day Ticker -->
+    <section class="mb-4 overflow-x-auto no-scrollbar">
+      <div id="dday-strip" class="flex items-center gap-2 min-w-max py-1"></div>
+    </section>
+
+    <!-- Tag Filter Bar -->
+    <section class="mb-5 flex items-center justify-between gap-3 flex-wrap">
+      <div id="tag-bar" class="flex items-center gap-1.5 flex-wrap"></div>
+      <span id="edition-meta-note" class="text-xs font-mono-num text-muted"></span>
+    </section>
+
+    <!-- Market Snapshot Strip -->
+    <section id="section-indices" class="mb-6" data-tags="경제,AI반도체">
+      <div id="indices-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- 1면 Hero: Lead Editorial + Featured 4-Panel Satire Switcher -->
+    <section id="section-hero" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7" data-tags="정치,경제,스포츠,북한,시사만평,AI반도체">
+      <article class="lg:col-span-6 surface-card rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2.5">
+            <span id="hero-kicker" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: var(--accent-crimson); color: #fff;"></span>
+            <span id="hero-readtime" class="text-xs font-mono-num text-muted"></span>
+          </div>
+          <h2 id="hero-headline" class="font-serif-kr text-2xl sm:text-3xl font-bold leading-snug mb-3"></h2>
+          <p id="hero-deck" class="text-sm sm:text-base text-muted leading-relaxed mb-4"></p>
+
+          <div class="surface-subtle rounded-lg p-3.5 mb-4">
+            <div class="text-xs font-bold uppercase tracking-wider mb-2 text-crimson">오늘의 핵심 3줄 요약</div>
+            <ul id="hero-bullets" class="space-y-2 text-sm leading-relaxed"></ul>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t flex items-center justify-between flex-wrap gap-2" style="border-color: var(--border-main);">
+          <div id="hero-sources" class="flex items-center gap-2 flex-wrap text-xs"></div>
+          <span class="text-[11px] font-mono-num text-muted">검증된 원문 출처 기반</span>
+        </div>
+      </article>
+
+      <!-- 1면 대표 만평 (4대 분야 빠른 전환) -->
+      <figure class="lg:col-span-6 surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider">오늘의 1930s 시사만평 (4대 분야)</span>
+            <div id="hero-cartoon-tabs" class="inline-flex gap-1"></div>
+          </div>
+          <div class="vintage-frame rounded-md overflow-hidden mb-3 cursor-pointer" id="hero-cartoon-frame">
+            <img id="cartoon-img" src="" alt="1930년대 빈티지 풍자 시사만평" class="w-full h-auto block object-cover" />
+          </div>
+          <figcaption>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="cartoon-cat-badge" class="text-[11px] font-bold px-2 py-0.5 rounded text-white" style="background-color: var(--accent-crimson);"></span>
+              <h3 id="cartoon-title" class="font-serif-kr text-base sm:text-lg font-bold"></h3>
+            </div>
+            <p id="cartoon-caption" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+          </figcaption>
+        </div>
+        <div class="mt-3 pt-2.5 border-t flex items-center justify-between text-xs" style="border-color: var(--border-main);">
+          <a id="cartoon-source-link" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--accent-blue);">원문 기사 보기 ↗</a>
+          <span class="text-[11px] text-muted">이미지 클릭 시 크게 보기</span>
+        </div>
+      </figure>
+    </section>
+
+
+    <!-- 주요 뉴스 5대 데스크 (정치 · 경제 · 스포츠 · 북한 · 교육 — 균형 2+3 그리드) -->
+    <section id="section-six-news" class="mb-7" data-tags="정치,경제,스포츠,북한,교육">
+      <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">DAILY 5-DESK BRIEFING</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">주요 뉴스 5대 데스크 — 정치 · 경제 · 스포츠 · 북한 · 교육</h2>
+        </div>
+        <span class="text-xs text-muted">핵심 이슈별 원문 출처 연결</span>
+      </div>
+      <div id="six-news-grid" class="grid grid-cols-1 md:grid-cols-6 gap-4"></div>
+    </section>
+
+    <!-- 오늘의 외국어 회화 전용 섹션 (조간: 일본어 후리가나 / 석간: 중국어 병음) -->
+    <section id="section-language" class="mb-7" data-tags="외국어">
+      <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+        <div>
+          <span id="lang-section-kicker" class="text-xs font-bold uppercase tracking-wider" style="color: #0f766e;">DAILY LANGUAGE DESK</span>
+          <h2 id="lang-section-title" class="font-serif-kr text-xl sm:text-2xl font-bold"></h2>
+        </div>
+        <button id="btn-toggle-lang-ko" type="button" class="chip-btn px-3 py-1.5 rounded-lg text-xs font-semibold">한국어 해석 가리기</button>
+      </div>
+      <div id="language-container"></div>
+    </section>
+
+    <!-- Top Pick (Market Mover) 1종목 심층 특집 기사 -->
+    <section id="section-feature" class="mb-7" data-tags="경제,AI반도체,KODEX차이나">
+      <div id="feature-container"></div>
+    </section>
+
+    <!-- Bull vs Bear + Chart of the Day -->
+    <section id="section-analysis" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7" data-tags="경제,AI반도체,KODEX차이나,무료API">
+      <div class="lg:col-span-5 surface-card rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-crimson">BULL VS BEAR · 30초 공방</span>
+            <span id="debate-tag" class="text-[11px] font-mono-num text-muted"></span>
+          </div>
+          <h3 id="debate-title" class="font-serif-kr text-lg font-bold mb-3"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-lg p-3.5 border" style="background-color: color-mix(in srgb, var(--accent-green) 8%, var(--bg-surface)); border-color: color-mix(in srgb, var(--accent-green) 35%, var(--border-main));">
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5 text-up">▲ 강세론 (BULL)</div>
+              <p id="debate-bull" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+            <div class="rounded-lg p-3.5 border" style="background-color: color-mix(in srgb, var(--accent-crimson) 8%, var(--bg-surface)); border-color: color-mix(in srgb, var(--accent-crimson) 35%, var(--border-main));">
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5 text-down">▼ 약세론 (BEAR)</div>
+              <p id="debate-bear" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+        <div id="debate-source" class="mt-3 pt-2.5 border-t text-xs text-muted" style="border-color: var(--border-main);"></div>
+      </div>
+
+      <div class="lg:col-span-7 surface-card rounded-xl p-5">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">CHART OF THE DAY</span>
+            <h3 id="chart-title" class="font-serif-kr text-lg font-bold"></h3>
+          </div>
+          <span id="chart-subtitle" class="text-xs font-mono-num text-muted"></span>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="main-chart"></canvas>
+        </div>
+        <p id="chart-footnote" class="text-xs text-muted mt-2.5"></p>
+      </div>
+    </section>
+
+    <!-- Core Stocks Grid -->
+    <section id="section-stocks" class="mb-7" data-tags="경제,AI반도체,KODEX차이나">
+      <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-crimson">EQUITY DEEP DIVE</span>
+          <h2 id="stocks-section-title" class="font-serif-kr text-xl sm:text-2xl font-bold"></h2>
+        </div>
+        <span class="text-xs text-muted">카드를 클릭하면 촉매·리스크·출처 상세가 열립니다</span>
+      </div>
+      <div id="stocks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Edition-Specific Deep Section (AM: AI Apps & Free API / PM: KODEX TOP10) -->
+    <section id="section-special" class="mb-7" data-tags="무료API,KODEX차이나,AI반도체">
+      <div id="special-container"></div>
+    </section>
+
+    <!-- Bottom Row: Continuity Tracker + Signal -->
+    <section id="section-closing" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8" data-tags="경제,AI반도체,무료API">
+      <div class="lg:col-span-7 surface-card rounded-xl p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-crimson mb-1">CONTINUITY TRACKER</div>
+        <h3 class="font-serif-kr text-lg font-bold mb-3">어제 vs 오늘 핵심 시그널 추적</h3>
+        <div id="tracker-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="lg:col-span-5 surface-card rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent-amber);">SIGNAL · 오늘의 행간 읽기</div>
+          <h3 id="signal-title" class="font-serif-kr text-lg font-bold mb-2.5"></h3>
+          <blockquote id="signal-quote" class="pl-3.5 border-l-4 text-sm italic leading-relaxed mb-3" style="border-color: var(--accent-crimson);"></blockquote>
+          <p id="signal-takeaway" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+        </div>
+        <div id="signal-source" class="mt-3 pt-2.5 border-t text-xs text-muted" style="border-color: var(--border-main);"></div>
+      </div>
+    </section>
+
+    <!-- Footer (자동 배포 가이드 제거됨) -->
+    <footer class="pt-4 pb-8 border-t text-xs text-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2" style="border-color: var(--border-main);">
+      <div>THE GLOBAL BRIEF · 일자·시간대별 통합 데일리 뉴스 아카이브 (조간 06:05 · 석간 18:30 KST)</div>
+      <div class="flex items-center gap-3">
+        <button id="btn-footer-download-json" type="button" class="underline hover:opacity-80">archive.json 내려받기</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 우하단 플로팅 공유(링크 복사) 버튼 -->
+  <button id="btn-floating-share" type="button" aria-label="현재 호 링크 복사" class="fixed right-5 bottom-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full font-bold text-xs sm:text-sm shadow-xl transition-transform active:scale-95 hover:scale-105" style="background-color: var(--accent-crimson); color: #ffffff;">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+    </svg>
+    <span>공유 · 링크 복사</span>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl" style="background-color: var(--text-main); color: var(--bg-page);"></div>
+
+  <!-- Stock Detail Modal -->
+  <div id="stock-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(0,0,0,0.62);">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <div id="modal-stock-meta" class="text-xs font-mono-num text-muted"></div>
+          <h3 id="modal-stock-name" class="font-serif-kr text-xl font-bold mt-0.5"></h3>
+        </div>
+        <button id="btn-close-stock-modal" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs font-bold">닫기</button>
+      </div>
+      <div id="modal-stock-body" class="space-y-3 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Cartoon Lightbox Modal -->
+  <div id="cartoon-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(0,0,0,0.72);">
+    <div class="surface-card rounded-2xl max-w-2xl w-full p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-cartoon-cat" class="text-xs font-bold px-2 py-0.5 rounded text-white" style="background-color: var(--accent-crimson);"></span>
+          <h3 id="modal-cartoon-title" class="font-serif-kr text-base sm:text-lg font-bold"></h3>
+        </div>
+        <button id="btn-close-cartoon-modal" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs font-bold">닫기</button>
+      </div>
+      <div class="vintage-frame rounded-lg overflow-hidden mb-3">
+        <img id="modal-cartoon-img" src="" alt="시사만평 확대" class="w-full h-auto block" />
+      </div>
+      <p id="modal-cartoon-caption" class="text-sm text-muted leading-relaxed mb-3"></p>
+      <a id="modal-cartoon-url" href="#" target="_blank" rel="noopener noreferrer" class="text-xs underline font-semibold" style="color: var(--accent-blue);">관련 원문 기사 보기 ↗</a>
+    </div>
+  </div>
+
+  <!-- Archive Drawer Modal -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(0,0,0,0.62);">
+    <div class="surface-card rounded-2xl max-w-2xl w-full p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="text-xs font-mono-num uppercase text-crimson font-bold">ARCHIVE INDEX</div>
+          <h3 class="font-serif-kr text-xl font-bold">일자·시간대별 발행 아카이브</h3>
+        </div>
+        <button id="btn-close-archive-modal" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs font-bold">닫기</button>
+      </div>
+      <div id="archive-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARTOON_SET_2027_01_01_PM = [
+      {
+        category: '정치',
+        tag: '정치',
+        img: "data:image/jpeg;base64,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",
+        title: '이재명 대통령 2027 신년사 "이제부터 민생 역전의 시간" — K자형 양극화 넘어 주거·일자리·서민금융 3대 민생 다리 놓기',
+        caption: '양극화로 갈라진 거대한 계곡 위에 튼튼한 아치형 돌다리가 놓이고, 집·공구·저금통을 든 시민들이 새해 첫 일출을 향해 함께 건너가는 모습을 1930년대 신문 목판화로 그렸습니다.',
+        sourceLabel: '연합뉴스 · 강원일보 (2027.01.01)',
+        url: 'https://www.yna.co.kr/view/AKR20261231137900001'
+      },
+      {
+        category: '경제',
+        tag: '경제',
+        img: "data:image/jpeg;base64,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",
+        title: '한국 수출 사상 첫 1조 1,931억 달러(반도체 5,342억 달러·3배 폭증) "세계 4위" × 내일(1/2) 미 대중 칩 규제법 S.6088 발효',
+        caption: '거대한 반도체 칩을 가득 실은 한국 화물선과 화물기가 밝게 빛나는 1조 달러 등대를 통과해 항해하는 앞길에, 태평양 너머 거대한 철제 관세·규제 관문이 그림자를 드리운 장면을 1930년대 금융 목판화로 담았습니다.',
+        sourceLabel: '산업통상부 · 한국경제 · JorgAI (2027.01.01)',
+        url: 'https://www.hankyung.com/article/2027010152331'
+      },
+      {
+        category: '스포츠',
+        tag: '스포츠',
+        img: "data:image/jpeg;base64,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",
+        title: '2027 신정 프로농구(KBL) 빅매치 축포 — 원주 DB 93-89 창원 LG 제압 · 울산 현대모비스 98-73 서울 SK 25점 차 대파',
+        caption: '새해 첫날 아침 햇살이 쏟아지는 실내 농구장에서 선수가 수비수 위로 높게 솟구쳐 강렬한 덩크슛을 꽂아 넣으며 2027년 첫 승을 여는 역동적인 순간을 1930년대 스포츠 목판화로 표현했습니다.',
+        sourceLabel: 'Livesport · KBL 공식 집계 (2027.01.01)',
+        url: 'https://www.livesport.com/kr/basketball/south-korea/kbl/'
+      },
+      {
+        category: '북한',
+        tag: '북한',
+        img: "data:image/jpeg;base64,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",
+        title: '평양 5월1일경기장 2027 신년 경축공연 — 같은 가죽코트 입은 김정은·김주애 주석단 중앙 동행, 대외 메시지 절제·내부 결속',
+        caption: '신년 축포가 밤하늘을 수놓는 평양 대형 경기장 중앙 연단에서 같은 디자인의 짙은 가죽코트를 입은 지도자와 딸이 나란히 서서 박수 치는 군중을 내려다보는 풍경을 1930년대 지정학 목판화로 그렸습니다.',
+        sourceLabel: '연합뉴스 · 시사주간 (2027.01.01)',
+        url: 'https://www.yna.co.kr/view/AKR20270101031500504'
+      }
+    ];
+
+    const EDITIONS = [
+      {
+        id: '2027-01-01-pm',
+        date: '2027-01-01',
+        dateLabel: '2027.01.01 (금) 18:31 KST · 64호',
+        slot: 'pm',
+        slotLabel: '석간 PM · 2027 신년특집',
+        subtitle: '한국 2026 수출 1조 1,931억 달러(+68.2% · 사상 첫 1조 달러 클럽 · 세계 4위) · 반도체 5,342억 달러(+208.1% · 12월 첫 700억 달러 돌파) · 무역흑자 4,048억 달러 · 시진핑 신년사 AI 인프라·4.6% 성장 · 내일(1/2) 미 S.6088 대중 칩 규제 발효 · 중국어 병음',
+        kicker: '1면 톱 · 2027년 신년 석간 특집(누적 64호) — 한국 수출 사상 첫 1조 1,931억 달러(+68.2%) "세계 4위" · 반도체 5,342억 달러(3배 폭증) & 무역흑자 4,048억 달러 × 내일(1/2) 미 S.6088 대중 칩 규제 발효',
+        readTime: '읽기 6분',
+        tags: ['정치', '경제', '스포츠', '북한', '교육', '외국어', 'AI반도체', '차이나AI', '시사만평'],
+        headline: '[2027 신년 석간] 한국 수출 사상 첫 1조 1,931억 달러(반도체 5,342억 달러 · +208%) "세계 4위" — 내일(1/2) 미 S.6088 대중 칩 규제 발효 앞둔 1/4 아시아 새해 개장 대전망',
+        deck: '2027년 새해 첫날(1일) 한·중·일 금융시장이 신정 휴장에 들어간 가운데, 산업통상부가 발표한 2026년 수출입 성적표가 세계 무역사를 새로 썼습니다. 한국의 2026년 연간 수출은 전년 대비 68.2% 폭증한 1조 1,931억 달러로 독일·미국(2006)·중국(2007)에 이어 역사상 네 번째 "수출 1조 달러 클럽"에 가입하며 네덜란드를 제치고 세계 4위 수출국 도약이 유력해졌습니다. 특히 반도체 수출이 5,342억 달러(+208.1% · 3배 폭증, 전체의 44.8%)로 12월 한 달에만 사상 첫 700억 달러를 돌파했고, 연간 무역흑자는 4,048억 달러로 종전 최대치(2017년 952억 달러)의 4배를 넘겼습니다. 다만 내일(2일) 미국 대중 첨단 AI 칩 수출통제법(S.6088)이 자동 발효되면서, 오는 1월 4일(월) 오전 10시 새해 첫 개장일 코스피(증권가 9,000 낙관론 vs 4,000대 경계론)와 KODEX 차이나AI반도체TOP10(0162L0)의 향방에 투자자들의 시선이 집중되고 있습니다.',
+        bullets: [
+          '한국 2026년 무역 신기록(1/1 산업통상부 발표): 연간 수출 1조 1,931억 달러(+68.2% · 사상 첫 1조 달러 돌파 · 세계 4위 유력) · 수입 7,883억 달러(+24.7%) · 무역흑자 4,048억 달러(종전 최대의 4배 초과). 반도체 수출 5,342억 달러(+208.1% · 비중 44.8%) 및 12월 월간 반도체 첫 700억 달러 돌파, 5대 유망 소비재(K-뷰티·K-푸드 등) 첫 500억 달러 돌파.',
+          '중국 신년사 & 내일(1/2) 미 S.6088 대중 칩 규제 발효: 시진핑 주석은 2027 신년사에서 AI 인프라·경제 회복력을 강조하며 2026년 성장률 4.6%(GDP 약 148조 위안)를 전망하고 대만에는 "평화 발전"으로 톤을 낮췄습니다. 한편 미국 S.6088 법안이 1일 종료·2일 자동 발효돼 엔비디아 블랙웰 대중 수출 전면 금지·H200 의회 15일 사전 통지 및 민사 벌금 4배 상향($120만)이 시행됩니다.',
+          '2027 신년 5대 데스크: 이재명 대통령 정미년 신년사 "민생 역전의 시간 · 주거/일자리/서민금융 3대 프로젝트", 한국 2026 수출 1조 1,931억 달러 대기록, 1월 1일 신정 KBL 빅매치(원주 DB 93-89 LG 제압 · 현대모비스 98-73 SK 대파), 김정은·김주애 같은 가죽코트 입고 평양 5월1일경기장 신년공연 참석(대외 메시지 절제), 1월 4일 정시 원서접수 D-3 마감 3시간 전 최종 경쟁률 공개 및 AI 사이버안전센터 24시간 가동.'
+        ],
+        heroSources: [
+          { label: '산업통상부 공식 보도자료 (1/1 발표: 2026년 수출 1조 1,931억 달러 +68.2% · 반도체 5,342억 달러 +208.1% · 무역흑자 4,048억 달러)', url: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view' },
+          { label: '한국경제 (1/1 사상 첫 "수출 1조 달러 클럽" 가입 · 세계 4위 도약 · 12월 반도체 첫 700억 달러 돌파)', url: 'https://www.hankyung.com/article/2027010152331' },
+          { label: '매일경제 영문 (1/1 시진핑 2027 신년사: AI 인프라 성과 강조 · 2026 GDP 성장률 4.6% / 148조 위안 전망 · 대만 평화 발전 언급)', url: 'https://www.mk.co.kr/en/world/12247490' },
+          { label: 'JorgAI (미 대중 AI 칩 수출통제법 S.6088 1/1 종료~1/2 자동 발효 · 블랙웰 금지·H200 15일 의회 통지·60일 내 클라우드 규제)', url: 'https://jorgai.com/blog/chip-export-law-january-2027' }
+        ],
+        cartoons: CARTOON_SET_2027_01_01_PM,
+        sixNews: [
+          {
+            category: '정치', badgeColor: '#b91c1c', tag: '정치',
+            title: '이재명 대통령 2027 정미년(丁未年) 신년사 — "이제부터 민생 역전의 시간" · K-성장 및 주거·일자리·서민금융 3대 프로젝트 선언',
+            body: '이재명 대통령이 2027년 정미년 새해 첫날 신년사를 통해 "이제부터 민생 역전의 시간"을 선언하며 K자형 양극화 극복과 함께 도약하는 "K-성장" 대전환을 제시했습니다. 특히 국민 체감도를 높이기 위한 주거·일자리·서민금융 3대 민생 프로젝트와 공공기관 지방이전, AI 기본사회 실현을 핵심 국정 과제로 내걸고, 진영을 넘는 실용 국정 운영을 거듭 강조했습니다.',
+            sourceLabel: '연합뉴스 · 강원일보 (2027.01.01)',
+            url: 'https://www.yna.co.kr/view/AKR20261231137900001'
+          },
+          {
+            category: '경제', badgeColor: '#1d4ed8', tag: '경제',
+            title: '한국 2026년 수출 1조 1,931억 달러(+68.2%) 사상 첫 "1조 달러 클럽" · 반도체 5,342억 달러(3배 폭증) & 무역흑자 4,048억 달러',
+            body: '산업통상부가 1일 발표한 2026년 수출입동향에 따르면 연간 수출은 전년 대비 68.2% 급증한 1조 1,931억 달러로 사상 처음 1조 달러를 돌파하며 네덜란드를 제치고 세계 4위 수출국에 오를 전망입니다. 반도체 수출이 5,342억 달러(+208.1%)로 전체의 44.8%를 차지했고 12월 월간 반도체 수출은 사상 첫 700억 달러를 넘겼으며, 연간 무역흑자는 4,048억 달러로 2017년 종전 기록의 4배 이상을 달성했습니다.',
+            sourceLabel: '산업통상부 · 대한민국 정책브리핑 · 한국경제 (2027.01.01)',
+            url: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view'
+          },
+          {
+            category: '스포츠', badgeColor: '#15803d', tag: '스포츠',
+            title: '2027년 1월 1일 신정 프로농구(KBL) 빅매치 결과 — 원주 DB 93-89 창원 LG 제압 · 울산 현대모비스 98-73 서울 SK 25점 차 대파',
+            body: '2027년 새해 첫날 열린 프로농구(KBL) 신정 빅매치에서 원주 DB와 울산 현대모비스가 나란히 새해 첫 승의 기쁨을 안았습니다. 원주 DB는 창원 LG와 막판까지 이어진 화력전 끝에 93-89, 4점 차 짜릿한 승리를 거뒀고, 울산 현대모비스는 공수에서 압도적인 경기력을 펼치며 서울 SK를 98-73(25점 차)으로 대파하며 새해 코트 분위기를 달궜습니다.',
+            sourceLabel: 'Livesport · KBL 공식 경기결과 (2027.01.01)',
+            url: 'https://www.livesport.com/kr/basketball/south-korea/kbl/'
+          },
+          {
+            category: '북한', badgeColor: '#7c2d12', tag: '북한',
+            title: '김정은·리설주·김주애, 평양 5월1일경기장 2027 신년 경축공연 참석 — 같은 가죽코트 부녀 투샷 공개·대외 메시지 절제',
+            body: '김정은 북한 국무위원장이 부인 리설주, 딸 김주애와 함께 평양 능라도 5월1일경기장에서 열린 2027년 신년 경축공연에 참석했습니다. 특히 김정은과 같은 디자인의 가죽코트를 입은 김주애가 연단에 동행하고 관람석 주석단 정중앙에 착석한 부녀 투샷이 별도 발행돼 눈길을 끌었습니다. 김정은은 당 제9차대회 5개년 목표 첫해 성과와 인민 복무를 강조하며 대외 메시지는 절제하고 내부 결속에 주력했습니다.',
+            sourceLabel: '연합뉴스 · 시사주간 (2027.01.01)',
+            url: 'https://www.yna.co.kr/view/AKR20270101031500504'
+          },
+          {
+            category: '교육', badgeColor: '#6d28d9', tag: '교육',
+            title: '2027 대입 정시 원서접수 D-3(1월 4~7일) 달라지는 핵심 규정 — 마감 3시간 전 최종 경쟁률 공개 & AI 사이버안전센터 24시간 가동',
+            body: '오는 1월 4일부터 7일까지 진행되는 2027학년도 정시 원서접수를 사흘 앞두고 대입 접수 안정화 대책이 본격 적용됩니다. 지난 수시 전산 장애의 교훈을 반영해 마감 3시간 전 최종 경쟁률 공개와 전산 장애 시 접수 연장 기준이 명문화됐으며, 교육부 "AI 사이버안전센터"가 24시간 실시간 보안관제에 돌입합니다. 교육부는 3월 중 공적 원서접수 체계 전환안도 발표할 예정입니다.',
+            sourceLabel: '진로엔뉴스 · 클래스업 (2027.01.01)',
+            url: 'https://www.jinron.kr/news/articleView.html?idxno=4277'
+          },
+          {
+            category: '석간 중국어 · 병음', badgeColor: '#b45309', tag: '외국어',
+            isLanguage: true,
+            langType: 'zh',
+            langName: '오늘의 중국어 대화 — 한국 수출 사상 첫 1조 달러 돌파 · 시진핑 신년사 AI 인프라 & 1/4 개장',
+            lines: [
+              { speaker: 'A', origHtml: '新年快乐！今天韩国公布2026年出口达到1.1931万亿美元，首次突破一万亿美元大关！', pinyin: 'Xīnnián kuàilè! Jīntiān Hánguó gōngbù èrlíngèrlìu nián chūkǒu dádào yī diǎn yījiǔsānyī wànyì měiyuán, shǒucì tūpò yī wànyì měiyuán dàguān!', ko: '새해 복 많이 받으세요! 오늘 한국이 2026년 수출 1조 1,931억 달러를 발표하며 사상 처음 1조 달러 관문을 돌파했어요!' },
+              { speaker: 'B', origHtml: '太惊人了！特别是半导体出口同比暴增208%，单月更是首次超过700亿美元。', pinyin: 'Tài jīngrén le! Tèbié shì bàndǎotǐ chūkǒu tóngbǐ bàozēng bǎifēnzhī èrbǎi líng bā, dānyuè gèng shì shǒucì chāoguò qībǎi yì měiyuán.', ko: '정말 놀랍네요! 특히 반도체 수출이 전년 대비 208% 폭증했고, 월간으로는 사상 처음 700억 달러를 넘겼습니다.' },
+              { speaker: 'A', origHtml: '习近平主席在新年贺词中也强调了AI基础设施建设，并预计2026年中国经济增长4.6%。', pinyin: 'Xí Jìnpíng zhǔxí zài xīnnián hècí zhōng yě qiángdiàole AI jīchǔ shèshī jiànshè, bìng yùjì èrlíngèrlìu nián Zhōngguó jīngjì zēngzhǎng bǎifēnzhī sì diǎn liù.', ko: '시진핑 주석도 신년사에서 AI 인프라 구축을 강조했고, 2026년 중국 경제가 4.6% 성장할 것으로 전망했어요.' },
+              { speaker: 'B', origHtml: '明天美国S.6088对华芯片管制法就要生效，1月4日亚洲股市开盘一定会非常精彩！', pinyin: 'Míngtiān Měiguó S.6088 duì Huá xīnpiàn guǎnzhìfǎ jiùyào shēngxiào, yī yuè sì rì Yàzhōu gǔshì kāipán yīdìng huì fēicháng jīngcǎi!', ko: '내일 미국 S.6088 대중 칩 수출통제법이 발효되니, 1월 4일 아시아 증시 첫 개장이 정말 흥미진진하겠네요!' }
+            ],
+            vocab: [
+              { termHtml: '突破一万亿美元大关 (tūpò yī wànyì měiyuán dàguān)', meaning: '1조 달러 관문을 돌파하다 (한국 2026년 수출 1조 1,931억 달러 · 역대 4번째 국가)' },
+              { termHtml: 'AI基础设施建设 (AI jīchǔ shèshī jiànshè)', meaning: 'AI 인프라 구축 (시진핑 2027 신년사 핵심 성과 강조 키워드)' },
+              { termHtml: '芯片管制法 (xīnpiàn guǎnzhìfǎ)', meaning: '반도체 수출통제법 (1월 2일 자동 발효되는 미 S.6088 대중 첨단 AI 칩 규제법)' }
+            ]
+          }
+        ],
+        feature: {
+          kicker: '2027 NEW YEAR ASIA MARKET MOVER TOP PICK · 한국 반도체 수출 5,342억 달러(+208% · 12월 첫 700억 달러 돌파) "1조 달러 클럽" × 내일(1/2) 미 S.6088 대중 칩 규제 발효',
+          ticker: 'KR Export: $1.1931T (+68.2%) · KOSPI: 5,177.80 (1/4 10시 개장) · KRX: 0162L0 (7,855원)',
+          name: '한국 반도체 슈퍼사이클(삼성전자·SK하이닉스) & KODEX 차이나AI반도체TOP10 (0162L0) — 4,048억 달러 역대급 무역흑자와 미 S.6088 발효가 맞부딪치는 1/4 새해 개장 분수령',
+          price: '한국 수출 $1.1931T(+68.2%) · 반도체 $534.2B(+208.1%) · 코스피 5,177.80 · 0162L0 7,855원',
+          move: '한국 사상 첫 수출 1조 달러 클럽(세계 4위) & 무역흑자 4,048억 달러 달성 × 내일(1/2) 미 S.6088 대중 AI 칩 규제 자동 발효',
+          up: true,
+          headline: '반도체 5,342억 달러(+208%)로 쓴 "수출 1조 달러 신화"! 1월 4일 코스피(9,000 낙관 vs 4,000 경계)와 KODEX 0162L0의 새해 첫 시험대',
+          deck: '2027년 1월 1일, 아시아 증시가 신정 휴장 중인 가운데 산업통상부가 발표한 2026년 연간 수출 1조 1,931억 달러(+68.2%)와 반도체 5,342억 달러(+208.1% · 12월 월간 첫 700억 달러 돌파)라는 경이로운 숫자가 새해 시장의 판도를 흔들고 있습니다. 반면 내일(1월 2일)에는 미국 의회를 통과한 대중 첨단 AI 칩 수출통제법(S.6088)이 자동 발효되면서 엔비디아 블랙웰의 대중 수출이 원천 차단됩니다. 사상 초유의 한국 반도체 실적 펀더멘털과 미·중 기술 장벽 심화가 교차하는 1월 4일(월) 오전 10시, 2027년 한·중·일 증시의 첫 방향타가 결정됩니다.',
+          metrics: [
+            { label: '한국 2026 수출 / 무역흑자', value: '수출 $1.1931조(+68.2% · 세계 4위) · 무역흑자 $4,048억(종전 4배↑)' },
+            { label: '한국 2026 반도체 수출', value: '$5,342억(+208.1% · 비중 44.8%) · 12월 월간 첫 $700억 돌파!' },
+            { label: '중국 신년사 & 미 S.6088', value: '시진핑 "2026 성장률 4.6% · AI 인프라" × 1/2 미 S.6088 자동 발효' },
+            { label: '1/4 새해 개장 대기 지수', value: '코스피 5,177.80 · 닛케이 61,060.46 · 상하이 3,610.97 · 0162L0 7,855원' }
+          ],
+          paragraphs: [
+            {
+              heading: '1. 배경: "독일·미국·중국 이어 세계 4번째 1조 달러 클럽" — AI 메모리가 바꾼 대한민국 무역 지형',
+              text: '2026년 한국 수출이 1조 1,931억 달러(+68.2%)로 1조 달러 시대를 연 원동력은 단연 HBM·AI 서버용 초고대역폭 메모리였습니다. 반도체 수출만 5,342억 달러(+208.1%)로 1년 만에 3배 이상 불어나 전체 수출의 44.8%를 차지했고, 12월에는 사상 처음으로 월간 반도체 수출 700억 달러를 넘어섰습니다. 5대 유망 소비재(K-뷰티·K-푸드 등)도 첫 500억 달러를 돌파하며 무역흑자 4,048억 달러라는 전례 없는 외화 유입 기반을 다졌습니다.'
+            },
+            {
+              heading: '2. 촉매: 증권가 "코스피 9,000~9,300" 강세론 점화 & 2026년 262조 원 매도한 외국인 귀환 여부',
+              text: '지난해 코스피가 5,177.80(+22.87%)으로 마감한 가운데, 새해 벽두부터 확인된 12월 반도체 700억 달러 돌파 서프라이즈는 증권가 강세론자(코스피 9,000~9,300 전망)의 논거에 강력한 힘을 실어주고 있습니다. 특히 2026년 한 해 동안 국내 증시에서 무려 262조 원을 순매도했던 외국인 자금이 역대급 무역흑자(4,048억 달러)와 첫 TWAP 환율(1,328.80원) 안정 흐름을 계기로 삼성전자·SK하이닉스로 돌아올지가 1월 장세의 최대 관전 포인트입니다.'
+            },
+            {
+              heading: '3. 리스크: 내일(1/2) 미 대중 AI 칩 규제법 S.6088 자동 발효 & 증권가 "코스피 4,000대" 양극단 경계론',
+              text: '그러나 낙관론의 이면에는 거대한 지정학·거시 변수가 도사리고 있습니다. 지난 12월 21일 대통령에게 송부된 미국 S.6088 법안이 1월 1일 종료·2일 자동 발효되면서, 연산 점수 21,000 또는 메모리 대역폭 6,500 GB/s를 초과하는 엔비디아 블랙웰의 중국·홍콩·마카오 수출 라이선스가 전면 거부됩니다. H200 역시 의회 15일 사전 통지와 미국 판매량 50% 상한이 적용되며, 60일 내 클라우드 원격 컴퓨팅 규제, 150일 내 램리서치·KLA 장비 규제, 위반 시 민사 벌금 4배 상향($30만→$120만)이 줄줄이 대기 중입니다. 증권가 일각에서 AI CapEx 피크아웃과 통화 긴축을 이유로 "코스피 5,000 하회·4,000대 조정"을 경고하는 배경이기도 합니다.'
+            },
+            {
+              heading: '4. 1월 4일(월) 오전 10시 새해 개장 체크포인트: "한·일 반도체 갭상승 vs KODEX 0162L0 국산화 수혜 검증"',
+              text: '1월 4일(월) 오전 10시 한국 증시 개장과 함께 주목할 두 갈래 흐름은 명확합니다. 첫째, 삼성전자·SK하이닉스가 12월 반도체 700억 달러 돌파 서프라이즈를 반영해 연초 랠리를 주도할지 여부입니다. 둘째, KODEX 차이나AI반도체TOP10(0162L0 · 직전 7,855원)이 12/31 본토 A주 4,756종목 상승(상하이 +0.76% · 선전 +1.68%)과 시진핑 신년사의 "AI 인프라 자립" 기조를 업고 미 S.6088 규제 충격을 오히려 캠브리콘·CXMT·AMEC 등 중국 국산 칩 대체 모멘텀으로 소화하며 8,000원 선을 돌파할지 확인해야 합니다.'
+            }
+          ],
+          sources: [
+            { label: '산업통상부 (1/1 발표: 2026년 연간 수출 1조 1,931억 달러 +68.2% · 반도체 5,342억 달러 +208.1% · 무역흑자 4,048억 달러)', url: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view' },
+            { label: '데일리25 · 연합뉴스 (2027년 코스피 전망 극명한 양극화: 9,000~9,300 강세론 vs 5,000 하회·4,000대 경계론 · 2026 외국인 262조 매도)', url: 'https://www.daily25news.com/news/articleView.html?idxno=11145' },
+            { label: 'JorgAI (미 대중 칩 수출통제법 S.6088 1/2 자동 발효 · 블랙웰 전면 차단 · H200 의회 15일 통지 · 60일 클라우드/150일 장비 규제)', url: 'https://jorgai.com/blog/chip-export-law-january-2027' },
+            { label: '매일경제 영문 (1/1 시진핑 2027 신년사: AI 인프라·경제 회복력 강조 · 2026 성장률 4.6% 및 GDP 148조 위안 전망)', url: 'https://www.mk.co.kr/en/world/12247490' }
+          ]
+        },
+        ddays: [
+          { badge: 'TOMORROW 1/2 (토)', text: '미국 대중 첨단 AI 칩 수출통제 강화 법안(S.6088) 자동 발효 (블랙웰 수출 전면 거부 · 벌금 4배 상향 · 60일 내 클라우드 규제 예고)', urgent: true },
+          { badge: 'MON 1/4 10:00 KST', text: '2027년 한국·일본·중국 증시 새해 첫 개장 (한국 10시 개장 · 첫 TWAP 1,328.80원 적용 · 수출 1조 달러 & S.6088 첫 반영)', urgent: true },
+          { badge: 'MON 1/4 ~ THU 1/7', text: '2027학년도 대입 정시 원서접수 (마감 3시간 전 최종 경쟁률 공개 · 교육부 AI 사이버안전센터 24시간 보안관제)', urgent: false },
+          { badge: 'TUE 1/5 (화)', text: '미국 CES 2027 개막 전야 키노트 & 연초 글로벌 AI 반도체·로보틱스 신제품 발표 러시 시작', urgent: false }
+        ],
+        indices: [
+          { name: '한국 2026 수출 / 반도체 (1/1 발표)', value: '$1.1931조 / 반도체 $5,342억', change: '+68.2% / +208.1% (사상 최대!)', up: true, note: '역사상 4번째 1조 달러 클럽 · 세계 4위 유력 · 무역흑자 $4,048억(종전 4배↑)' },
+          { name: '한국 코스피 / 코스닥 (1/1 휴장 · 1/4 개장)', value: '5,177.80 / 779.11', change: '2026 코스피 +22.87% · 첫 TWAP 1,328.80원', up: true, note: '증권가 2027 코스피 전망 "9,000~9,300" vs "4,000대" 극명한 대립 속 1/4 10시 개장' },
+          { name: '중국 상하이 / 선전 (1/1 휴장 · 1/4 개장)', value: '3,610.97 / 10,497.77', change: '12/31 +0.76% / +1.68% (4,756종목 상승)', up: true, note: '시진핑 신년사 "2026 성장률 4.6% · GDP 148조 위안 · AI 인프라" × 1/2 미 S.6088 발효' },
+          { name: '일본 닛케이 225 / USD·JPY (1/1 휴장)', value: '61,060.46 / 162.42엔', change: '2026 +21.3% 사상 최고 / 5개월 엔저', up: true, note: '1/4 도쿄 대발회(개장) 앞두고 162엔대 외환당국 개입 경계 & BOJ 추가 긴축 주시' },
+          { name: 'KODEX 차이나AI반도체TOP10 (0162L0)', value: '7,855원 (12/30 폐장 · 1/4 개장)', change: '+1.29% (2연승) · 1/4 8,000원 도전', up: true, note: '12/31 본토 A주 급등 + 시진핑 AI 자립 의지 vs 1/2 미 S.6088 발효 정면 충돌' }
+        ],
+        debate: {
+          tag: '#수출1조1931억달러 · #코스피9000vs4000 · #미S6088발효',
+          title: '한국 반도체 수출 5,342억 달러(+208% · 12월 첫 700억 달러) vs 내일(1/2) 미 S.6088 대중 칩 규제 발효 — 1/4 새해 첫 장은 "9,000 향한 반도체 축포"인가 vs "미·중 기술장벽 변동성 장세"인가',
+          bull: '12월 한 달에만 반도체 수출이 사상 처음 700억 달러를 돌파하고 연간 무역흑자가 4,048억 달러에 달하면서 한국 증시의 펀더멘털이 완전히 다른 차원으로 올라섰습니다. 지난해 262조 원을 팔아치운 외국인이 실적과 환율(TWAP 1,328.80원)에 반응해 돌아오면 연초 강력한 랠리가 가능합니다.',
+          bear: '내일(2일) 미국 S.6088 법안이 자동 발효돼 엔비디아 블랙웰 대중 수출이 전면 막히고 60일 내 클라우드·150일 내 장비 규제가 뒤따릅니다. 3%대 고물가와 미 연준의 1월 금리 인상 압박까지 겹쳐 연초 급등 시 차익실현 변동성에 대비해야 합니다.',
+          sourceLabel: '출처: 산업통상부 · 한국경제 · 데일리25 · JorgAI (2027.01.01)',
+          sourceUrl: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view'
+        },
+        chart: {
+          type: 'bar',
+          title: 'KODEX 차이나AI반도체TOP10 (0162L0) 핵심 구성종목 비중 (%) — 1/2 미 S.6088 발효 & 1/4 개장 대기',
+          subtitle: '시진핑 신년사 "AI 인프라 자립" + 12/31 본토 A주 급등 vs 1/2 미 S.6088 발효 → 국산 AI 칩·장비 대체 수혜 점검',
+          labels: ['CXMT(창신)', '캠브리콘', '하이곤', 'AMEC', '생익과기', '이노라이트', '후스전자', '몬타지', '창촨테크', '위안제'],
+          datasets: [
+            { label: '편입 비중 (%)', data: [16.47, 16.21, 12.89, 12.32, 8.77, 8.39, 8.34, 7.65, 4.72, 4.16], colorLight: '#b91c1c', colorDark: '#f87171' }
+          ],
+          footnote: '※ KODEX 차이나AI반도체TOP10(0162L0 · 12/30 폐장가 7,855원 +1.29% · 1/1 휴장, 1/4 오전 10시 개장). 출처: 삼성자산운용 · JorgAI.'
+        },
+        stocksTitle: '2027 신년 석간(1/1) 한·중·일 핵심 주목주 & 매크로 Top Pick 6선',
+        stocks: [
+          {
+            id: 'KR_SEMI_0101', ticker: 'KRX: 삼성전자 · SK하이닉스 (1/4 10시 개장 대기)', name: '한국 AI 메모리 투톱 (2026 반도체 수출 $5,342억 +208% · 12월 첫 $700억 돌파!)', region: '한국 · AI 메모리/HBM', change: '반도체 수출 +208.1%', up: true, tag: 'AI반도체',
+            summary: '오늘 산업통상부가 발표한 2026년 반도체 수출이 5,342억 달러(+208.1%)로 3배 이상 폭증하고 12월 월간 첫 700억 달러를 돌파하며 4분기 실적 어닝 서프라이즈 기대감 극대화.',
+            catalyst: '사상 첫 수출 1조 1,931억 달러·무역흑자 4,048억 달러 달성 및 2026년 262조 원 매도한 외국인 수급 귀환 가능성.',
+            risk: '1월 2일 미 S.6088 대중 칩 규제 발효에 따른 중국향 간접 수요 위축 및 2027년 AI CapEx 피크아웃 논쟁.',
+            watch: '1월 4일(월) 오전 10시 새해 첫 개장 외국인 순매수 전환 여부 및 1월 초 4분기 잠정실적.',
+            source: '산업통상부 · 한국경제 (2027.01.01)', url: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view'
+          },
+          {
+            id: 'KODEX_PM_0101', ticker: 'KRX: 0162L0 · 7,855원 (1/4 10시 개장 · 8,000원 도전)', name: 'KODEX 차이나AI반도체TOP10 (시진핑 "AI 인프라" × 내일 미 S.6088 발효 정면승부)', region: '한국 상장 · 중국 AI ETF', change: '7,855원 (1/4 8,000원 도전)', up: true, tag: '차이나AI',
+            summary: '시진핑 주석이 신년사에서 AI 인프라 성과를 전면에 내세운 가운데, 내일(1/2) 미국 S.6088 대중 AI 칩 수출통제법이 자동 발효되면서 중국 국산 AI 칩(캠브리콘·하이곤·CXMT) 대체 수요가 재부각.',
+            catalyst: '12/31 중국 A주 4,756종목 상승(상하이 +0.76% · 선전 +1.68%) + 펜타곤 CXMT 제외 모멘텀.',
+            risk: 'S.6088의 150일 내 반도체 장비 규제(램리서치·KLA) 및 60일 내 클라우드 컴퓨팅 규제 세부안 발표 리스크.',
+            watch: '1월 4일(월) 오전 10시 8,000원 돌파 안착 여부 및 본토 과창판(STAR) 반도체주 시초가 흐름.',
+            source: 'JorgAI · 매일경제 영문 (2027.01.01)', url: 'https://jorgai.com/blog/chip-export-law-january-2027'
+          },
+          {
+            id: 'CN_AI_CHIPS_0101', ticker: 'SSE: 캠브리콘 · 하이곤 · AMEC (1/4 본토 개장)', name: '중국 본토 AI 칩·장비 핵심 3인방 (미 블랙웰 전면 차단 → 국산 칩 내수 독점 가속)', region: '중국 본토 · AI 칩/장비', change: 'S.6088 1/2 발효 촉매', up: true, tag: '차이나AI',
+            summary: '미 S.6088 법안 발효로 엔비디아 블랙웰의 대중 수출 라이선스가 전면 거부되고 H200도 의회 15일 사전 통지가 의무화되면서, 중국 빅테크의 국산 추론·학습 칩 채택이 선택이 아닌 필수로 전환.',
+            catalyst: '시진핑 2027 신년사 AI 인프라 투자 의지 및 12월 중국 종합 PMI 50.4(3개월 최고) 반등.',
+            risk: '첨단 파운드리 수율 병목 및 미국 장비 규제 확대에 따른 중장기 미세공정 확장 제약.',
+            watch: '1월 4일 상하이·선전 개장 시 캠브리콘·AMEC 거래대금 집중도.',
+            source: 'JorgAI · BigGo Finance (2027.01.01)', url: 'https://jorgai.com/blog/chip-export-law-january-2027'
+          },
+          {
+            id: 'KR_CONSUMER_0101', ticker: 'KRX: K-뷰티 · K-푸드 수출주 (5대 소비재 첫 $500억 돌파)', name: '한국 5대 유망 소비재 수출주 (반도체 외 비IT 수출 다변화 · 사상 첫 $500억 달성)', region: '한국 · K-소비재/수출', change: '5대 소비재 $500억 돌파', up: true, tag: '경제',
+            summary: '2026년 무역 통계에서 반도체(+208%)뿐 아니라 화장품·농수산식품 등 5대 유망 소비재 수출이 사상 처음 500억 달러를 돌파하며 K-소비재의 구조적 글로벌 확장을 입증.',
+            catalyst: '미국·유럽·동남아 전역의 K-뷰티/K-푸드 고마진 수출 지속 및 원화 약세(1,320원대) 환차익 수혜.',
+            risk: '글로벌 관세 인상 압박 및 내수 소비 회복 지연.',
+            watch: '1월 4일 개장 후 반도체 쏠림 완화 시 화장품·식품 대표주로의 순환매 강도.',
+            source: '대한민국 정책브리핑 · 산업통상부 (2027.01.01)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148979168&pWise=sub&pWiseSub=R3'
+          },
+          {
+            id: 'JP_SEMI_FX_0101', ticker: 'TSE: 도쿄일렉트론 · 어드반테스트 (닛케이 61,060.46)', name: '일본 반도체 장비주 & 162엔대 엔저 변수 (1/4 도쿄 대발회 개장)', region: '일본 · 반도체 장비/외환', change: '닛케이 2026 +21.3%', up: true, tag: 'AI반도체',
+            summary: '사상 최고 연말 종가(61,060.46, 연간 +21.3%)로 2026년을 마친 도쿄 증시가 1월 4일 대발회를 앞두고 한국 반도체 수출 3배 폭증 훈풍과 162.42엔 엔저 개입 경계감 사이에 서 있음.',
+            catalyst: '한국·대만 AI 메모리/파운드리 초호황에 따른 일본 전공정·테스트 장비 수주 확대.',
+            risk: '162엔대 엔저 심화에 따른 일본 외환당국 개입 및 BOJ 2027년 추가 금리 인상 우려.',
+            watch: '1월 4일 도쿄 대발회 시초가 및 일본 재무성·BOJ 신년 발언 수위.',
+            source: '연합인포맥스 · FXStreet (2027.01.01)', url: 'https://news.einfomax.co.kr/news/articleView.html?idxno=4452143'
+          },
+          {
+            id: 'KOSPI_2027_0101', ticker: 'KRX: 코스피 2027 대전망 (9,000~9,300 vs 4,000대)', name: '2027년 코스피 대격돌 (증권가 극명한 양극화 · 1월 4일 10시 첫 시험대)', region: '한국 · 지수/전략', change: '2026 코스피 5,177.80', up: true, tag: '경제',
+            summary: '2027년 코스피 전망을 두고 증권가에서 AI 반도체 실적 폭발을 근거로 한 "9,000~9,300 돌파론"과 통화 긴축·미중 규제를 우려한 "5,000 하회·4,000대 조정론"이 팽팽히 맞서는 중.',
+            catalyst: '오늘 확인된 12월 반도체 700억 달러 돌파 및 연간 무역흑자 4,048억 달러 펀더멘털 서프라이즈.',
+            risk: '미국 1월 금리 인상 경계, 한국 3%대 고물가, 미 S.6088 대중 칩 규제 파장.',
+            watch: '1월 4일(월) 오전 10시 코스피 시초가 및 외국인 선물·현물 동시 매수 여부.',
+            source: '데일리25 · 연합뉴스 (2027.01.01)', url: 'https://www.daily25news.com/news/articleView.html?idxno=11145'
+          }
+        ],
+        specialType: 'kodex',
+        kodexTable: [
+          { rank: 1, name: 'CXMT Corp (창신메모리)', weight: '16.47%', chain: 'AI 메모리 (DRAM)', note: '펜타곤 명단 제외 + 시진핑 AI 인프라 자립 강조 · 1/4 개장 주목' },
+          { rank: 2, name: '중커한우지 (캠브리콘)', weight: '16.21%', chain: 'AI 추론·학습 칩', note: '1/2 미 S.6088 블랙웰 대중 차단 발효 → 국산 AI 칩 대체 핵심 수혜' },
+          { rank: 3, name: '하이광 신식기술 (하이곤)', weight: '12.89%', chain: '서버 CPU · AI GPU/DCU', note: '중국 데이터센터·AI 보안 공급망 국산화 핵심 축' },
+          { rank: 4, name: '중웨이 반도체설비 (AMEC)', weight: '12.32%', chain: '식각 등 전공정 장비', note: 'S.6088 150일 내 미 장비 규제 예고 → 중국 내수 장비 자립 가속' },
+          { rank: 5, name: '광둥 성이 과기 (생익과기)', weight: '8.77%', chain: 'AI 서버용 CCL/PCB', note: '12/31 선전성분 +1.68% 강세 주도 · 글로벌 AI 서버 기판 견조' },
+          { rank: 6, name: '중지쉬촹 (중지이노라이트)', weight: '8.39%', chain: 'AI 광트랜시버', note: '글로벌 하이퍼스케일러 800G/1.6T 광모듈 출하 확대 지속' },
+          { rank: 7, name: '후스 전자 (WUS Printed)', weight: '8.34%', chain: '고다층 AI 서버 PCB', note: '고다층 AI 서버 기판 핵심 공급사 · 2027 실적 가시성 우위' },
+          { rank: 8, name: '란치 과기 (몬타지)', weight: '7.65%', chain: '메모리 인터페이스 칩', note: 'DDR5·CXL 인터페이스 칩 글로벌 선두 · 한국 메모리 호황 동조' },
+          { rank: 9, name: '항저우 창촨 테크놀로지', weight: '4.72%', chain: '후공정 테스트 장비', note: '중국 반도체 패키징·테스트 국산화 밸류체인 핵심' },
+          { rank: 10, name: '위안제 반도체', weight: '4.16%', chain: '광통신 레이저 칩', note: '0162L0 직전 7,855원(+1.29%) · 1/4 오전 10시 8,000원 돌파 시험대' }
+        ],
+        tracker: [
+          { label: '한국 연간 수출 신기록 확정 (12/31 월간 최대치 기대 → 1/1 1조 1,931억 달러 공식 돌파!)', prev: '12/31(목): 산업통상부 1/1 발표 앞두고 12월 수출 사상 최대치 경신 여부 주목', curr: '1/1(금) 확정: 2026 수출 1조 1,931억 달러(+68.2% · 세계 4위) · 반도체 5,342억 달러(+208%) · 무역흑자 4,048억 달러!' },
+          { label: '미·중 AI 칩 규제 & 신년사 (12/31 중국 A주 4,756종목 상승 → 1/1 시진핑 신년사 · 1/2 S.6088 발효)', prev: '12/31(목): 상하이 3,610.97(+0.76%)·종합 PMI 50.4 반등으로 2026년 마감', curr: '1/1(금): 시진핑 "AI 인프라·4.6% 성장" 강조 × 내일(1/2) 미 S.6088 블랙웰 대중 차단 자동 발효' },
+          { label: '남북 2027 신년 메시지 (12/31 대남 단절 경계 → 1/1 이재명 신년사 & 김정은·김주애 경축공연)', prev: '12/31(목): 김정은 연말 대남 영구 단절 발언 속 1일 신년 메시지 수위 촉각', curr: '1/1(금): 이재명 대통령 "민생 역전의 시간·3대 프로젝트" 선언 / 김정은·김주애 평양 공연 동행(대외 메시지 절제)' }
+        ],
+        signal: {
+          title: '2027년 새해 첫날이 던진 결정적 신호 — "반도체 5,342억 달러 · 수출 1조 달러"라는 실체적 힘과 내일(1/2) S.6088 규제의 정면 충돌',
+          quote: '숫자는 거짓말을 하지 않습니다. 12월 한 달에만 700억 달러를 넘긴 한국 반도체 수출과 4,048억 달러의 무역흑자는 2027년 아시아 증시의 가장 단단한 방패이자 엔진입니다.',
+          takeaway: '내일(1월 2일) 미국 S.6088 대중 칩 수출통제법 자동 발효에 따른 단기 노이즈를 차분히 지켜보신 뒤, 오는 1월 4일(월) 오전 10시 새해 첫 개장일에는 삼성전자·SK하이닉스의 외국인 수급 귀환 여부와 KODEX 차이나AI반도체TOP10(0162L0)의 8,000원 돌파 흐름을 나란히 점검해 보시기 바랍니다. 풍요롭고 건강한 2027년 새해 되세요!',
+          sourceLabel: '출처: 산업통상부 · 한국경제 · 연합뉴스 · 매일경제 · JorgAI (2027.01.01)',
+          sourceUrl: 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view'
+        }
+      }
+    ];
+
+    const state = {
+      editionId: EDITIONS[0].id,
+      activeTag: 'ALL',
+      activeCartoonIdx: 0,
+      showLangKo: true,
+      theme: 'light',
+      watchlistOnly: false,
+      watchlist: []
+    };
+
+    let chartInstance = null;
+    let toastTimer = null;
+
+    function loadSavedPrefs() {
+      try {
+        const savedTheme = localStorage.getItem('tgb_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+        const savedWatch = localStorage.getItem('tgb_watchlist');
+        if (savedWatch) {
+          const parsed = JSON.parse(savedWatch);
+          if (Array.isArray(parsed)) state.watchlist = parsed;
+        }
+      } catch (e) {}
+
+      try {
+        const hash = window.location.hash || '';
+        const match = hash.match(/edition=([0-9-]+-(?:am|pm))/i);
+        if (match && EDITIONS.some(ed => ed.id === match[1])) state.editionId = match[1];
+      } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('tgb_theme', state.theme);
+        localStorage.setItem('tgb_watchlist', JSON.stringify(state.watchlist));
+      } catch (e) {}
+    }
+
+    function getCurrentEdition() {
+      return EDITIONS.find(e => e.id === state.editionId) || EDITIONS[0];
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.remove('toast-enter');
+      void box.offsetWidth;
+      box.classList.add('toast-enter');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const iconEl = document.getElementById('theme-icon');
+      const labelEl = document.getElementById('theme-label');
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        iconEl.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>';
+        labelEl.textContent = '라이트';
+      } else {
+        root.classList.remove('dark');
+        iconEl.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
+        labelEl.textContent = '다크';
+      }
+    }
+
+    function renderEditionControls() {
+      const ed = getCurrentEdition();
+      const tabAm = document.getElementById('tab-am');
+      const tabPm = document.getElementById('tab-pm');
+
+      if (ed.slot === 'am') {
+        tabAm.style.backgroundColor = 'var(--text-main)';
+        tabAm.style.color = 'var(--bg-page)';
+        tabPm.style.backgroundColor = 'transparent';
+        tabPm.style.color = 'var(--text-muted)';
+      } else {
+        tabPm.style.backgroundColor = 'var(--text-main)';
+        tabPm.style.color = 'var(--bg-page)';
+        tabAm.style.backgroundColor = 'transparent';
+        tabAm.style.color = 'var(--text-muted)';
+      }
+
+      const sel = document.getElementById('edition-select');
+      sel.innerHTML = ARCHIVE.map(item =>
+        `<option value="${item.id}" ${item.id === ed.id ? 'selected' : ''}>${item.date} · ${item.slot === 'am' ? '조간(AM)' : '석간(PM)'}</option>`
+      ).join('');
+
+      document.getElementById('edition-badge-top').textContent = ed.slotLabel;
+      document.getElementById('masthead-date-top').textContent = ed.dateLabel;
+      document.getElementById('masthead-subtitle').textContent = ed.subtitle;
+      document.getElementById('watchlist-count').textContent = String(state.watchlist.length);
+
+      const wlBtn = document.getElementById('btn-watchlist-only');
+      wlBtn.classList.toggle('active', state.watchlistOnly);
+    }
+
+    function renderTagBar() {
+      const ed = getCurrentEdition();
+      const allTags = ['ALL', '정치', '경제', '스포츠', '북한', '교육', '외국어', 'AI반도체', '무료API', '시사만평'];
+      const bar = document.getElementById('tag-bar');
+      bar.innerHTML = allTags.map(tag => {
+        const label = tag === 'ALL' ? '#전체' : '#' + tag;
+        const active = state.activeTag === tag ? 'active' : '';
+        return `<button type="button" data-tag="${tag}" class="chip-btn ${active} px-2.5 py-1 rounded-full text-xs font-semibold">${label}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('button[data-tag]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTag = btn.getAttribute('data-tag');
+          renderTagBar();
+          applyTagVisibility();
+          renderSixNews();
+          renderStocks();
+        });
+      });
+
+      document.getElementById('edition-meta-note').textContent = `아카이브 ID: ${ed.id}`;
+    }
+
+    function applyTagVisibility() {
+      const sections = ['section-indices', 'section-hero', 'section-six-news', 'section-language', 'section-feature', 'section-analysis', 'section-stocks', 'section-special', 'section-closing'];
+      sections.forEach(secId => {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        if (state.activeTag === 'ALL') {
+          el.classList.remove('hidden');
+          return;
+        }
+        const tags = (el.getAttribute('data-tags') || '').split(',');
+        el.classList.toggle('hidden', !tags.includes(state.activeTag));
+      });
+    }
+
+    function renderDDays() {
+      const ed = getCurrentEdition();
+      document.getElementById('dday-strip').innerHTML = ed.ddays.map(item => `
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs surface-card">
+          <span class="font-mono-num font-bold px-1.5 py-0.5 rounded text-[10px]" style="background-color: ${item.urgent ? 'var(--accent-crimson)' : 'var(--bg-chip)'}; color: ${item.urgent ? '#fff' : 'var(--text-main)'};">${item.badge}</span>
+          <span class="font-medium">${item.text}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderIndices() {
+      const ed = getCurrentEdition();
+      document.getElementById('indices-grid').innerHTML = ed.indices.map(idx => `
+        <div class="surface-card rounded-xl p-3.5">
+          <div class="text-xs text-muted font-semibold mb-1">${idx.name}</div>
+          <div class="font-mono-num text-lg sm:text-xl font-bold tracking-tight">${idx.value}</div>
+          <div class="flex items-center justify-between gap-1 mt-1">
+            <span class="font-mono-num text-xs font-bold ${idx.up ? 'text-up' : 'text-down'}">${idx.change}</span>
+            <span class="text-[11px] text-muted truncate">${idx.note}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartoonModal(cartoon) {
+      document.getElementById('modal-cartoon-cat').textContent = cartoon.category;
+      document.getElementById('modal-cartoon-title').textContent = cartoon.title;
+      document.getElementById('modal-cartoon-img').src = cartoon.img;
+      document.getElementById('modal-cartoon-caption').textContent = cartoon.caption;
+      const link = document.getElementById('modal-cartoon-url');
+      link.href = cartoon.url;
+      link.textContent = `${cartoon.sourceLabel} 원문 보기 ↗`;
+      const m = document.getElementById('cartoon-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderHero() {
+      const ed = getCurrentEdition();
+      document.getElementById('hero-kicker').textContent = ed.kicker;
+      document.getElementById('hero-readtime').textContent = ed.readTime;
+      document.getElementById('hero-headline').textContent = ed.headline;
+      document.getElementById('hero-deck').textContent = ed.deck;
+      document.getElementById('hero-bullets').innerHTML = ed.bullets.map(b =>
+        `<li class="flex items-start gap-2"><span class="text-crimson font-bold mt-0.5">▪</span><span>${b}</span></li>`
+      ).join('');
+      document.getElementById('hero-sources').innerHTML = ed.heroSources.map(s =>
+        `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline font-medium hover:opacity-75" style="color: var(--accent-blue);">${s.label} ↗</a>`
+      ).join('');
+
+      const tabsEl = document.getElementById('hero-cartoon-tabs');
+      tabsEl.innerHTML = ed.cartoons.map((c, idx) => `
+        <button type="button" data-cidx="${idx}" class="chip-btn ${idx === state.activeCartoonIdx ? 'active' : ''} px-2 py-0.5 rounded text-[11px] font-bold">${c.category}</button>
+      `).join('');
+
+      tabsEl.querySelectorAll('button[data-cidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCartoonIdx = Number(btn.getAttribute('data-cidx'));
+          renderHero();
+        });
+      });
+
+      const currentC = ed.cartoons[state.activeCartoonIdx] || ed.cartoons[0];
+      document.getElementById('cartoon-img').src = currentC.img;
+      document.getElementById('cartoon-cat-badge').textContent = currentC.category;
+      document.getElementById('cartoon-title').textContent = currentC.title;
+      document.getElementById('cartoon-caption').textContent = currentC.caption;
+      const srcLink = document.getElementById('cartoon-source-link');
+      srcLink.href = currentC.url;
+      srcLink.textContent = `${currentC.sourceLabel} ↗`;
+    }
+
+
+    function renderSixNews() {
+      const ed = getCurrentEdition();
+      const grid = document.getElementById('six-news-grid');
+
+      let cards = ed.sixNews.filter(c => !c.isLanguage);
+      if (['정치', '경제', '스포츠', '북한', '교육'].includes(state.activeTag)) {
+        cards = cards.filter(c => c.tag === state.activeTag);
+      }
+
+      grid.innerHTML = cards.map((card, idx) => {
+        const spanClass = cards.length === 5
+          ? (idx < 2 ? 'md:col-span-3' : 'md:col-span-2')
+          : 'md:col-span-6';
+        return `
+          <article class="${spanClass} surface-card rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded text-white" style="background-color: ${card.badgeColor};">${card.category}</span>
+                <span class="text-[11px] font-mono-num text-muted">#${card.tag}</span>
+              </div>
+              <h3 class="font-serif-kr font-bold text-base leading-snug mb-2">${card.title}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${card.body}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t text-xs" style="border-color: var(--border-main);">
+              <a href="${card.url}" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--accent-blue);">${card.sourceLabel} ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderLanguageSection();
+    }
+
+    function renderLanguageSection() {
+      const ed = getCurrentEdition();
+      const langCard = ed.sixNews.find(c => c.isLanguage);
+      const toggleBtn = document.getElementById('btn-toggle-lang-ko');
+      toggleBtn.textContent = state.showLangKo ? '한국어 해석 가리기' : '한국어 해석 보기';
+      if (!langCard) return;
+
+      document.getElementById('lang-section-kicker').textContent = langCard.langType === 'jp'
+        ? 'DAILY JAPANESE · 조간 일본어 (후리가나)'
+        : 'DAILY CHINESE · 석간 중국어 (병음 Pinyin)';
+      document.getElementById('lang-section-title').textContent = langCard.langName;
+
+      const box = document.getElementById('language-container');
+      const isJp = langCard.langType === 'jp';
+
+      box.innerHTML = `
+        <div class="surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 space-y-3">
+            ${langCard.lines.map(l => `
+              <div class="surface-subtle rounded-xl p-3.5">
+                <div class="flex items-start gap-2.5">
+                  <span class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded text-white shrink-0 mt-1" style="background-color: ${l.speaker === 'A' ? 'var(--accent-crimson)' : 'var(--accent-blue)'};">${l.speaker}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="${isJp ? 'lang-line-jp text-base sm:text-lg' : 'text-base sm:text-lg leading-snug'} font-bold">${l.origHtml}</div>
+                    ${!isJp && l.pinyin ? `<div class="font-mono-num text-xs sm:text-sm font-semibold mt-1" style="color: var(--accent-crimson);">${l.pinyin}</div>` : ''}
+                    ${state.showLangKo ? `<div class="text-xs sm:text-sm text-muted mt-1.5">${l.ko}</div>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <aside class="lg:col-span-4 surface-subtle rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #0f766e;">오늘의 핵심 표현 3선</div>
+              <div class="space-y-2.5">
+                ${langCard.vocab.map(v => `
+                  <div class="surface-card rounded-lg p-3">
+                    <div class="${isJp ? 'lang-line-jp' : ''} text-sm sm:text-base font-bold">${v.termHtml}</div>
+                    <div class="text-xs text-muted mt-0.5">${v.meaning}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t text-[11px] text-muted leading-relaxed" style="border-color: var(--border-main);">
+              ${isJp ? '조간에는 일본어 한자 위 후리가나(ふりがな)로, 석간에는 중국어 간체 아래 병음(Pinyin)으로 자동 제공됩니다.' : '석간에는 중국어 병음(Pinyin)으로, 조간에는 일본어 후리가나(ふりがな)로 자동 제공됩니다.'}
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderFeatureArticle() {
+      const ed = getCurrentEdition();
+      const f = ed.feature;
+      const box = document.getElementById('feature-container');
+      box.innerHTML = `
+        <article class="surface-card rounded-2xl p-5 sm:p-7">
+          <div class="flex items-center justify-between flex-wrap gap-3 pb-4 mb-4 border-b" style="border-color: var(--border-strong);">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white" style="background-color: var(--accent-crimson);">${f.kicker}</span>
+                <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded surface-subtle">${f.ticker} · ${f.name}</span>
+              </div>
+              <h2 class="font-serif-kr text-xl sm:text-3xl font-bold leading-snug">${f.headline}</h2>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono-num text-xl sm:text-2xl font-extrabold">${f.price}</div>
+              <div class="font-mono-num text-sm font-bold ${f.up ? 'text-up' : 'text-down'}">${f.move}</div>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">${f.deck}</p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+            ${f.metrics.map(m => `
+              <div class="surface-subtle rounded-lg p-3">
+                <div class="text-[11px] text-muted font-semibold mb-0.5">${m.label}</div>
+                <div class="font-mono-num text-xs sm:text-sm font-bold">${m.value}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${f.paragraphs.map(p => `
+              <div class="surface-subtle rounded-xl p-4">
+                <h3 class="font-serif-kr font-bold text-sm sm:text-base mb-1.5">${p.heading}</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">${p.text}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-4 pt-3 border-t flex items-center justify-between flex-wrap gap-2 text-xs" style="border-color: var(--border-main);">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="text-muted font-semibold">심층 기사 출처:</span>
+              ${f.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent-blue);">${s.label} ↗</a>`).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDebateAndChart() {
+      const ed = getCurrentEdition();
+      document.getElementById('debate-tag').textContent = ed.debate.tag;
+      document.getElementById('debate-title').textContent = ed.debate.title;
+      document.getElementById('debate-bull').textContent = ed.debate.bull;
+      document.getElementById('debate-bear').textContent = ed.debate.bear;
+      document.getElementById('debate-source').innerHTML = `<a href="${ed.debate.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-blue);">${ed.debate.sourceLabel} ↗</a>`;
+
+      document.getElementById('chart-title').textContent = ed.chart.title;
+      document.getElementById('chart-subtitle').textContent = ed.chart.subtitle;
+      document.getElementById('chart-footnote').textContent = ed.chart.footnote;
+
+      const ctx = document.getElementById('main-chart');
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
+
+      const isDark = state.theme === 'dark';
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.16)';
+      const isHorizontal = ed.chart.type === 'horizontalBar';
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ed.chart.labels,
+          datasets: ed.chart.datasets.map(ds => ({
+            label: ds.label,
+            data: ds.data,
+            backgroundColor: isDark ? ds.colorDark : ds.colorLight,
+            borderRadius: 5,
+            maxBarThickness: 32
+          }))
+        },
+        options: {
+          indexAxis: isHorizontal ? 'y' : 'x',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: !isHorizontal,
+              labels: { color: textColor, font: { family: 'Inter, Noto Sans KR', size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: textColor, font: { family: 'JetBrains Mono, Noto Sans KR', size: 11 } },
+              grid: { color: isHorizontal ? gridColor : 'transparent' }
+            },
+            y: {
+              ticks: { color: textColor, font: { family: 'JetBrains Mono, Noto Sans KR', size: 11 } },
+              grid: { color: isHorizontal ? 'transparent' : gridColor }
+            }
+          }
+        }
+      });
+    }
+
+    function renderStocks() {
+      const ed = getCurrentEdition();
+      document.getElementById('stocks-section-title').textContent = ed.stocksTitle;
+      const grid = document.getElementById('stocks-grid');
+
+      let items = ed.stocks.slice();
+      if (state.watchlistOnly) items = items.filter(s => state.watchlist.includes(s.id));
+      if (['AI반도체', 'KODEX차이나', '경제', '정치'].includes(state.activeTag)) {
+        const filtered = items.filter(s => s.tag === state.activeTag);
+        if (filtered.length > 0) items = filtered;
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface-subtle rounded-xl p-6 text-center text-sm text-muted">관심종목으로 별표 표시한 항목이 없습니다. 카드 우측 상단의 ☆ 버튼을 눌러 추가해 보세요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(s => {
+        const starred = state.watchlist.includes(s.id);
+        return `
+          <article class="stock-card surface-card rounded-xl p-4 cursor-pointer flex flex-col justify-between" data-stock-id="${s.id}">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div>
+                  <span class="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded surface-subtle">${s.ticker}</span>
+                  <span class="text-[11px] text-muted ml-1">${s.region}</span>
+                </div>
+                <button type="button" class="btn-star text-base leading-none px-1" data-star-id="${s.id}" aria-label="관심종목 토글" style="color: ${starred ? 'var(--accent-amber)' : 'var(--text-muted)'};">${starred ? '★' : '☆'}</button>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                <h3 class="font-bold text-base">${s.name}</h3>
+                <span class="font-mono-num text-sm font-extrabold ${s.up ? 'text-up' : 'text-down'}">${s.change}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${s.summary}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t flex items-center justify-between text-[11px] text-muted" style="border-color: var(--border-main);">
+              <span>#${s.tag}</span>
+              <span class="font-semibold" style="color: var(--accent-blue);">상세 보기 →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-star').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-star-id');
+          if (state.watchlist.includes(id)) {
+            state.watchlist = state.watchlist.filter(x => x !== id);
+            showToast('관심종목에서 해제했습니다.');
+          } else {
+            state.watchlist.push(id);
+            showToast('관심종목에 추가했습니다.');
+          }
+          savePrefs();
+          renderEditionControls();
+          renderStocks();
+        });
+      });
+
+      grid.querySelectorAll('.stock-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const stock = ed.stocks.find(s => s.id === card.getAttribute('data-stock-id'));
+          if (stock) openStockModal(stock);
+        });
+      });
+    }
+
+    function openStockModal(stock) {
+      document.getElementById('modal-stock-meta').textContent = `${stock.ticker} · ${stock.region} · ${stock.change}`;
+      document.getElementById('modal-stock-name').textContent = stock.name;
+      document.getElementById('modal-stock-body').innerHTML = `
+        <div class="surface-subtle rounded-lg p-3.5"><div class="text-xs font-bold text-up mb-1">핵심 촉매 (Catalyst)</div><p>${stock.catalyst}</p></div>
+        <div class="surface-subtle rounded-lg p-3.5"><div class="text-xs font-bold text-down mb-1">주요 리스크 (Risk)</div><p>${stock.risk}</p></div>
+        <div class="surface-subtle rounded-lg p-3.5"><div class="text-xs font-bold mb-1" style="color: var(--accent-blue);">체크포인트 (Watch)</div><p>${stock.watch}</p></div>
+        <div class="pt-1 text-xs">원문 출처: <a href="${stock.url}" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--accent-blue);">${stock.source} ↗</a></div>
+      `;
+      const m = document.getElementById('stock-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderSpecialSection() {
+      const ed = getCurrentEdition();
+      const box = document.getElementById('special-container');
+      if (ed.specialType === 'am_ai') {
+        box.innerHTML = `
+          <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">AI INTELLIGENCE</span>
+              <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">주목할 신규 AI 앱 & 오늘의 쌀먹·가성비 루트</h2>
+            </div>
+            <span class="text-xs font-mono-num text-muted">#무료API · 실전 절감 전략</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="surface-card rounded-xl p-5">
+              <h3 class="font-bold text-base mb-3">🚀 주목할 신규 AI 앱 3선</h3>
+              <div class="space-y-3">
+                ${ed.aiApps.map(app => `
+                  <div class="surface-subtle rounded-lg p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm hover:underline" style="color: var(--accent-blue);">${app.name} ↗</a>
+                      <span class="text-[11px] font-mono-num text-muted">Product Hunt</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">${app.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="surface-card rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-base mb-3">💰 오늘의 쌀먹·무료 API 루트 3선</h3>
+                <div class="space-y-3 mb-4">
+                  ${ed.freeRoutes.map(r => `
+                    <div class="surface-subtle rounded-lg p-3.5">
+                      <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm hover:underline" style="color: var(--accent-green);">${r.name} ↗</a>
+                        <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded surface-card">${r.tier}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-muted leading-relaxed">${r.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="rounded-lg p-3.5 border text-xs sm:text-sm leading-relaxed" style="background-color: color-mix(in srgb, var(--accent-amber) 10%, var(--bg-surface)); border-color: color-mix(in srgb, var(--accent-amber) 35%, var(--border-main));">
+                <strong style="color: var(--accent-amber);">💡 오늘 바로 써볼 가성비 팁:</strong> ${ed.routingTip}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-end justify-between flex-wrap gap-2 mb-3 pb-2 border-b" style="border-color: var(--border-strong);">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-crimson">ETF CONSTITUENTS · 0162L0</span>
+              <h2 class="font-serif-kr text-xl sm:text-2xl font-bold">KODEX 차이나AI반도체TOP10 전 종목 밸류체인 표</h2>
+            </div>
+            <a href="https://goinsider.kr/etf/0162L0" target="_blank" rel="noopener noreferrer" class="text-xs underline font-semibold" style="color: var(--accent-blue);">GoInsider · 삼성자산운용 원문 ↗</a>
+          </div>
+          <div class="surface-card rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="surface-subtle text-xs uppercase font-mono-num">
+                    <th class="py-2.5 px-4">순위</th>
+                    <th class="py-2.5 px-4">종목명</th>
+                    <th class="py-2.5 px-4">편입 비중</th>
+                    <th class="py-2.5 px-4">밸류체인</th>
+                    <th class="py-2.5 px-4">핵심 포인트</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ed.kodexTable.map(row => `
+                    <tr class="border-t" style="border-color: var(--border-main);">
+                      <td class="py-2.5 px-4 font-mono-num font-bold text-muted">${row.rank}</td>
+                      <td class="py-2.5 px-4 font-bold">${row.name}</td>
+                      <td class="py-2.5 px-4 font-mono-num font-bold text-crimson">${row.weight}</td>
+                      <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-xs surface-subtle">${row.chain}</span></td>
+                      <td class="py-2.5 px-4 text-muted">${row.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderClosing() {
+      const ed = getCurrentEdition();
+      document.getElementById('tracker-list').innerHTML = ed.tracker.map(t => `
+        <div class="surface-subtle rounded-lg p-3 text-xs sm:text-sm">
+          <div class="font-bold mb-1">${t.label}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+            <div class="text-muted"><span class="font-semibold">이전:</span> ${t.prev}</div>
+            <div><span class="font-semibold text-crimson">현재:</span> ${t.curr}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('signal-title').textContent = ed.signal.title;
+      document.getElementById('signal-quote').textContent = ed.signal.quote;
+      document.getElementById('signal-takeaway').textContent = ed.signal.takeaway;
+      document.getElementById('signal-source').innerHTML = `<a href="${ed.signal.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--accent-blue);">${ed.signal.sourceLabel} ↗</a>`;
+    }
+
+    function renderArchiveList() {
+      const list = document.getElementById('archive-list');
+      list.innerHTML = ARCHIVE.map(ed => `
+        <button type="button" data-archive-id="${ed.id}" class="w-full text-left surface-subtle rounded-xl p-4 hover:opacity-90 transition border" style="border-color: ${ed.id === state.editionId ? 'var(--accent-crimson)' : 'var(--border-main)'};">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold text-white" style="background-color: ${ed.slot === 'am' ? 'var(--accent-crimson)' : 'var(--accent-blue)'};">${ed.slotLabel}</span>
+              <span class="font-mono-num text-xs text-muted">${ed.dateLabel}</span>
+            </div>
+            ${ed.id === state.editionId ? '<span class="text-[11px] font-bold text-crimson">현재 열람 중</span>' : '<span class="text-[11px] text-muted">열기 →</span>'}
+          </div>
+          <div class="font-serif-kr font-bold text-sm sm:text-base mb-1">${ed.headline}</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${ed.tags.map(t => `<span class="text-[11px] font-mono-num text-muted">#${t}</span>`).join('')}
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('button[data-archive-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchEdition(btn.getAttribute('data-archive-id'));
+          closeModal('archive-modal');
+        });
+      });
+    }
+
+    function switchEdition(editionId) {
+      if (!EDITIONS.some(e => e.id === editionId)) { location.href = EDITION_DIR + editionId + '.html'; return; }
+      state.editionId = editionId;
+      state.activeTag = 'ALL';
+      state.activeCartoonIdx = 0;
+      try { history.replaceState(null, '', '#edition=' + editionId); } catch (e) {}
+      renderAll();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyTextWithFallback(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadArchiveJson() {
+      const payload = {
+        siteTitle: 'THE GLOBAL BRIEF',
+        updatedAt: '2026-12-06T06:18:00+09:00',
+        editions: ARCHIVE.map(e => ({
+          id: e.id, date: e.date, slot: e.slot, slotLabel: e.slotLabel,
+          headline: e.headline, tags: e.tags, path: `editions/${e.id}.html`
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'archive.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('archive.json 파일을 내려받았습니다.');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderEditionControls();
+      renderTagBar();
+      applyTagVisibility();
+      renderDDays();
+      renderIndices();
+      renderHero();
+      renderSixNews();
+      renderFeatureArticle();
+      renderDebateAndChart();
+      renderStocks();
+      renderSpecialSection();
+      renderClosing();
+    }
+
+    function init() {
+      loadSavedPrefs();
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        savePrefs();
+        applyTheme();
+        renderDebateAndChart();
+        showToast(state.theme === 'dark' ? '다크 모드로 전환했습니다.' : '라이트 모드로 전환했습니다.');
+      });
+
+      document.getElementById('btn-floating-share').addEventListener('click', () => {
+        const ed = getCurrentEdition();
+        let shareUrl = '';
+        try {
+          const base = (window.location.href || '').split('#')[0];
+          shareUrl = base.startsWith('http')
+            ? `${base}#edition=${ed.id}`
+            : `https://<your-github-id>.github.io/daily-news/#edition=${ed.id}`;
+        } catch (e) {
+          shareUrl = `https://<your-github-id>.github.io/daily-news/#edition=${ed.id}`;
+        }
+        copyTextWithFallback(shareUrl, `링크 복사 완료 (${ed.date} ${ed.slotLabel})`);
+      });
+
+      document.getElementById('hero-cartoon-frame').addEventListener('click', () => {
+        const ed = getCurrentEdition();
+        openCartoonModal(ed.cartoons[state.activeCartoonIdx] || ed.cartoons[0]);
+      });
+
+      document.getElementById('btn-toggle-lang-ko').addEventListener('click', () => {
+        state.showLangKo = !state.showLangKo;
+        renderSixNews();
+      });
+
+      document.getElementById('tab-am').addEventListener('click', () => {
+        const am = newestOf('am');
+        if (am) switchEdition(am.id);
+      });
+      document.getElementById('tab-pm').addEventListener('click', () => {
+        const pm = newestOf('pm');
+        if (pm) switchEdition(pm.id);
+      });
+      document.getElementById('edition-select').addEventListener('change', (e) => switchEdition(e.target.value));
+      document.getElementById('btn-watchlist-only').addEventListener('click', () => {
+        state.watchlistOnly = !state.watchlistOnly;
+        renderEditionControls();
+        renderStocks();
+      });
+
+      document.getElementById('btn-open-archive').addEventListener('click', () => {
+        renderArchiveList();
+        const m = document.getElementById('archive-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('btn-close-archive-modal').addEventListener('click', () => closeModal('archive-modal'));
+      document.getElementById('btn-close-stock-modal').addEventListener('click', () => closeModal('stock-modal'));
+      document.getElementById('btn-close-cartoon-modal').addEventListener('click', () => closeModal('cartoon-modal'));
+
+      ['stock-modal', 'archive-modal', 'cartoon-modal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      document.getElementById('btn-footer-download-json').addEventListener('click', downloadArchiveJson);
+      renderAll();
+    }
+
+    // HD2Lab: editions in other files
+    const EDITION_DIR = /\/editions\//.test(location.pathname) ? './' : './editions/';
+    let ARCHIVE = EDITIONS;
+    function newestOf(slot) {
+      const date = getCurrentEdition().date;
+      return ARCHIVE.find(e => e.slot === slot && e.date === date) || ARCHIVE.find(e => e.slot === slot);
+    }
+    function loadArchive() {
+      fetch((EDITION_DIR === './' ? '../' : './') + 'archive.json').then(r => r.ok ? r.json() : null).then(d => {
+        if (!d) return;
+        const here = new Map(EDITIONS.map(e => [e.id, e]));
+        const list = d.editions.map(e => here.get(e.date + '-' + e.slot) || Object.assign({
+          id: e.date + '-' + e.slot, slotLabel: e.slot === 'am' ? '조간 AM' : '석간 PM', dateLabel: e.date, headline: e.title, tags: []}, e));
+        EDITIONS.forEach(e => { if (!list.some(x => x.id === e.id)) list.push(e); });
+        ARCHIVE = list.sort((a, b) => a.id < b.id ? 1 : -1);
+        const asked = (location.hash.match(/edition=([0-9-]+-(?:am|pm))/i) || [])[1];
+        if (asked && !here.has(asked) && ARCHIVE.some(e => e.id === asked)) location.replace(EDITION_DIR + asked + '.html');
+        else renderEditionControls();
+      }).catch(() => {});
+    }
+    window.addEventListener('DOMContentLoaded', () => { init(); loadArchive(); });
+  </script>
+</body>
+</html>

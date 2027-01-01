@@ -252,8 +252,131 @@ function newsKeepSingleCartoonView(html) {
   return html.replace(gallery, '').replace(renderer, '').replace(call, '').replace(sectionsEntry, '');
 }
 
-function prepareNewsHtml(html, ogUrl, title) {
-  return ensureNewsHeadMeta(newsKeepSingleCartoonView(html), true, ogUrl, title);
+// ---- One edition per file ----
+// The source page carries every past edition in EDITIONS and every past picture in CARTOON_SET_*.
+// An edition page is published with its own edition only, index.html with the newest week. The other
+// editions stay reachable: the page reads archive.json and opens editions/<id>.html.
+// All or nothing: a page whose structure is not exactly the known one is published as it came.
+var NEWS_INDEX_EDITIONS = 14;             // one week, 조간 and 석간
+var NEWS_LINKS_MARK = '// HD2Lab: editions in other files';
+var NEWS_LINKS_SCRIPT = [
+  '    ' + NEWS_LINKS_MARK,
+  "    const EDITION_DIR = /\\/editions\\//.test(location.pathname) ? './' : './editions/';",
+  '    let ARCHIVE = EDITIONS;',
+  '    function newestOf(slot) {',
+  '      const date = getCurrentEdition().date;',
+  '      return ARCHIVE.find(e => e.slot === slot && e.date === date) || ARCHIVE.find(e => e.slot === slot);',
+  '    }',
+  '    function loadArchive() {',
+  "      fetch((EDITION_DIR === './' ? '../' : './') + 'archive.json').then(r => r.ok ? r.json() : null).then(d => {",
+  '        if (!d) return;',
+  '        const here = new Map(EDITIONS.map(e => [e.id, e]));',
+  '        const list = d.editions.map(e => here.get(e.date + \'-\' + e.slot) || Object.assign({',
+  "          id: e.date + '-' + e.slot, slotLabel: e.slot === 'am' ? '조간 AM' : '석간 PM', dateLabel: e.date, headline: e.title, tags: []}, e));",
+  '        EDITIONS.forEach(e => { if (!list.some(x => x.id === e.id)) list.push(e); });',
+  "        ARCHIVE = list.sort((a, b) => a.id < b.id ? 1 : -1);",
+  "        const asked = (location.hash.match(/edition=([0-9-]+-(?:am|pm))/i) || [])[1];",
+  '        if (asked && !here.has(asked) && ARCHIVE.some(e => e.id === asked)) location.replace(EDITION_DIR + asked + \'.html\');',
+  '        else renderEditionControls();',
+  '      }).catch(() => {});',
+  '    }',
+  ''
+].join('\n');
+
+// [text in the source page, text in the published page]; each must be there exactly once.
+var NEWS_LINKS_EDITS = [
+  ['sel.innerHTML = EDITIONS.map(', 'sel.innerHTML = ARCHIVE.map('],
+  ['list.innerHTML = EDITIONS.map(', 'list.innerHTML = ARCHIVE.map('],
+  ['editions: EDITIONS.map(', 'editions: ARCHIVE.map('],
+  ["EDITIONS.find(e => e.slot === 'am')", "newestOf('am')"],
+  ["EDITIONS.find(e => e.slot === 'pm')", "newestOf('pm')"],
+  ['function switchEdition(editionId) {\n', "function switchEdition(editionId) {\n      if (!EDITIONS.some(e => e.id === editionId)) { location.href = EDITION_DIR + editionId + '.html'; return; }\n"],
+  ["    window.addEventListener('DOMContentLoaded', init);", NEWS_LINKS_SCRIPT + "    window.addEventListener('DOMContentLoaded', () => { init(); loadArchive(); });"]
+];
+
+// The editions of a page: {start, end, blocks: [{id, text}]}, or null when the structure is another one.
+function newsEditionBlocks(html) {
+  const open = '\n    const EDITIONS = [\n', start = html.indexOf(open);
+  if (start < 0 || html.indexOf(open, start + 1) >= 0) return null;
+  const from = start + open.length, end = html.indexOf('\n    ];\n', from);
+  if (end < 0) return null;
+  const blocks = [];
+  let lines = null;
+  for (const line of html.slice(from, end).split('\n')) {
+    if (line === '      {') { if (lines) return null; lines = [line]; continue; }
+    if (!lines) { if (line.trim()) return null; continue; }
+    if (line === '      }' || line === '      },') {
+      const text = lines.concat('      }').join('\n'), id = /^        id: '(\d{4}-\d{2}-\d{2}-(?:am|pm))',$/.exec(lines[1] || '');
+      if (!id || blocks.some(b => b.id === id[1])) return null;
+      blocks.push({id: id[1], text: text}); lines = null; continue;
+    }
+    if (line.trim() && !line.startsWith('        ')) return null;
+    lines.push(line);
+  }
+  return lines || !blocks.length ? null : {start: from, end: end, blocks: blocks};
+}
+
+function newsTrimEditions(html, editionId) {
+  if (typeof html !== 'string') return html;
+  html = html.indexOf('\r\n') < 0 ? html : html.replace(/\r\n/g, '\n');
+  const found = newsEditionBlocks(html);
+  if (!found) return html;
+  const newest = found.blocks.map(b => b.id).sort().reverse().slice(0, NEWS_INDEX_EDITIONS);
+  const keep = found.blocks.filter(b => editionId ? b.id === editionId : newest.includes(b.id));
+  if (!keep.length) return html;
+  let out = html.slice(0, found.start) + keep.map(b => b.text).join(',\n') + html.slice(found.end);
+  if (out.indexOf(NEWS_LINKS_MARK) < 0) {
+    for (const edit of NEWS_LINKS_EDITS) {
+      const parts = out.split(edit[0]);
+      if (parts.length !== 2) return html;
+      out = parts.join(edit[1]);
+    }
+  }
+  // Pictures that no edition left in the page uses.
+  const sets = [], setPattern = /^    const (CARTOON_SET_\w+) = \[\n/gm;
+  let m;
+  while ((m = setPattern.exec(out))) {
+    const close = out.indexOf('\n    ];\n', m.index);
+    if (close < 0) return html;
+    sets.push({name: m[1], start: m.index, end: close + 8}); setPattern.lastIndex = close;
+  }
+  let rest = '', at = 0;
+  sets.forEach(s => { rest += out.slice(at, s.start); at = s.end; });
+  rest += out.slice(at);
+  const used = new Set();                  // a set may take pictures from another set
+  for (let more = true; more;) {
+    more = false;
+    sets.forEach(s => {
+      if (used.has(s.name) || !new RegExp('\\b' + s.name + '\\b').test(rest)) return;
+      used.add(s.name); rest += out.slice(s.start, s.end); more = true;
+    });
+  }
+  sets.reverse().forEach(s => {
+    if (used.has(s.name)) return;
+    out = out.slice(0, s.start) + out.slice(s.end).replace(/^\n/, '');
+  });
+  return out;
+}
+
+// What the archive list shows of each edition, for archive.json.
+function newsEditionDetails(html) {
+  const found = typeof html === 'string' ? newsEditionBlocks(html.replace(/\r\n/g, '\n')) : null, out = {};
+  const plain = s => s.replace(/\\(.)/g, '$1');
+  (found ? found.blocks : []).forEach(b => {
+    const d = {};
+    ['slotLabel', 'dateLabel', 'headline'].forEach(k => {
+      const v = new RegExp('^        ' + k + ": '((?:[^'\\\\]|\\\\.)*)',?$", 'm').exec(b.text);
+      if (v) d[k] = plain(v[1]);
+    });
+    const tags = /^        tags: \[(.*)\],?$/m.exec(b.text);
+    if (tags) d.tags = (tags[1].match(/'(?:[^'\\]|\\.)*'/g) || []).map(t => plain(t.slice(1, -1)));
+    out[b.id] = d;
+  });
+  return out;
+}
+
+function prepareNewsHtml(html, ogUrl, title, editionId) {
+  return ensureNewsHeadMeta(newsTrimEditions(newsKeepSingleCartoonView(html), editionId), true, ogUrl, title);
 }
 
 function syncNewsToGitHub() {
@@ -334,7 +457,14 @@ function syncNewsToGitHub() {
         const html=blob.getDataAsString('UTF-8');
         const ogUrl=item.path==='index.html' ? NEWS_SITE_URL : NEWS_SITE_URL + item.path;
         const title=item.path==='index.html' ? newsIndexTitle(html, now) : newsEditionTitle(item.path);
-        const patched=prepareNewsHtml(html, ogUrl, title);
+        const own=item.path==='index.html' ? '' : item.path.slice(9,-5);
+        const patched=prepareNewsHtml(html, ogUrl, title, own);
+        if (patched.indexOf(NEWS_LINKS_MARK)<0) console.warn('Unknown page structure, published with all its editions: '+item.path);
+        const details=newsEditionDetails(html);
+        Object.keys(details).forEach(id=>{
+          const key='editions/'+id+'.html';
+          metadata.set(key,Object.assign({},metadata.get(key),details[id]));
+        });
         if (patched===html) stage(item.path,blob.getBytes());
         else stage(item.path,Utilities.newBlob(patched,'text/html',item.file.getName()).getBytes());
       } else stage(item.path,blob.getBytes());

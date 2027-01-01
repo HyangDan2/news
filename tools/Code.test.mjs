@@ -291,3 +291,52 @@ test('all served editions retain the single hero cartoon UI', () => {
     assert.doesNotMatch(html, /section-cartoons-all|cartoons-grid|renderCartoonGallery/, file);
   }
 });
+
+// ---- One edition per file ----
+const edition = (id, set) => `      {\n        id: '${id}',\n        slotLabel: '조간 \\'AM\\'',\n        dateLabel: '${id}',\n        tags: ['정치', 'AI'],\n        headline: 'H ${id}',\n        cartoons: ${set},\n        x: [\n          { a: 1 }\n        ]\n      }`;
+const sourcePage = (ids) => '<script>\n' + ids.map((id) => `    const CARTOON_SET_${id.replace(/-/g, '_').toUpperCase()} = [\n      { img: "${id}" }\n    ];\n\n`).join('') +
+  '    const EDITIONS = [\n' + ids.map((id) => edition(id, `CARTOON_SET_${id.replace(/-/g, '_').toUpperCase()}`)).join(',\n') + '\n    ];\n\n    const state = {};\n' +
+  gs2('NEWS_LINKS_EDITS').map((e) => e[0]).join('\n') + '\n</script>';
+function gs2(name) { return context[name]; }
+const IDS = Array.from({ length: 20 }, (_, i) => `2026-12-${String(20 - (i >> 1)).padStart(2, '0')}-${i % 2 ? 'am' : 'pm'}`);
+const idsOf = (html) => gs('newsEditionBlocks')(html).blocks.map((b) => b.id);
+
+test('an edition page keeps its own edition and its own pictures only', () => {
+  const out = gs('newsTrimEditions')(sourcePage(IDS), IDS[5]);
+  assert.deepEqual([...idsOf(out)], [IDS[5]]);
+  assert.equal(out.match(/const CARTOON_SET_/g).length, 1);
+  assert.equal(gs('newsTrimEditions')(out, IDS[5]), out);
+});
+
+test('a picture set that another set borrows from stays', () => {
+  const page = sourcePage(IDS).replace('      { img: "2026-12-20-pm" }', '      CARTOON_SET_2026_12_20_AM[0]');
+  const out = gs('newsTrimEditions')(page, '2026-12-20-pm');
+  assert.deepEqual(out.match(/const CARTOON_SET_\w+/g).map((x) => x.slice(-11)), ['12_20_PM', '12_20_AM'].map((x) => '26_' + x));
+});
+
+test('index.html keeps the newest week, also when the next page starts from the published one', () => {
+  const out = gs('newsTrimEditions')(sourcePage(IDS), '');
+  assert.deepEqual([...idsOf(out)], IDS.slice(0, 14));
+  const next = out.replace('    const EDITIONS = [\n', `    const EDITIONS = [\n${edition('2026-12-21-am', '[]')},\n`);
+  const again = gs('newsTrimEditions')(next, '');
+  assert.deepEqual([...idsOf(again)], ['2026-12-21-am', ...IDS.slice(0, 13)]);
+  assert.equal(again.match(/HD2Lab: editions in other files/g).length, 1);
+  assert.equal(again.match(/const CARTOON_SET_/g).length, 13);
+});
+
+test('a page with another structure or without its own edition is left as it is', () => {
+  const page = sourcePage(IDS), trim = gs('newsTrimEditions');
+  for (const bad of [page.replace('    const EDITIONS = [\n', '    let EDITIONS = [\n'), page.replace("        id: '2026-12-15-am',", '        "id": "2026-12-15-am",'),
+    page.replace('sel.innerHTML = EDITIONS.map(', 'sel.innerHTML = other('), page.replace('          { a: 1 }', '  broken'), '<p>x</p>']) assert.equal(trim(bad, IDS[0]), bad);
+  assert.equal(trim(page, '2026-11-01-am'), page);
+});
+
+test('details for archive.json', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(gs('newsEditionDetails')(sourcePage(IDS))[IDS[0]])), { slotLabel: "조간 'AM'", dateLabel: IDS[0], headline: 'H ' + IDS[0], tags: ['정치', 'AI'] });
+});
+
+test('every edition in archive.json has a page that carries it', () => {
+  const list = JSON.parse(readFileSync(path.join(root, 'archive.json'), 'utf8')).editions;
+  assert.equal(list.length, readdirSync(path.join(root, 'editions')).length);
+  for (const e of list) assert.ok(idsOf(readFileSync(path.join(root, e.path), 'utf8')).includes(`${e.date}-${e.slot}`), e.path);
+});

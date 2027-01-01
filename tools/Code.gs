@@ -382,6 +382,7 @@ function prepareNewsHtml(html, ogUrl, title, editionId) {
 function syncNewsToGitHub() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
+  const started = Date.now(); // run start time, used to cap retries
   try {
     const p = PropertiesService.getScriptProperties();
     const cfg = {};
@@ -395,7 +396,20 @@ function syncNewsToGitHub() {
       const options = {method:method, headers:{Authorization:'Bearer '+cfg.GITHUB_TOKEN,
         Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}, muteHttpExceptions:true};
       if (data !== undefined) {options.contentType='application/json';options.payload=JSON.stringify(data);}
-      const r = UrlFetchApp.fetch(base+path,options), code=r.getResponseCode();
+      let r, code;
+      for (let attempt = 1; ; attempt++) {
+        // Retry transient GitHub/network errors (e.g. "Address unavailable", 5xx) up to 3 times,
+        // but never past 4 minutes into the run, so the 6-minute limit is not hit.
+        const canRetry = attempt < 3 && Date.now() - started < 4 * 60 * 1000;
+        try {
+          r = UrlFetchApp.fetch(base+path,options); code = r.getResponseCode();
+        } catch (e) {
+          if (!canRetry) throw e;
+          Utilities.sleep(2000 * attempt); continue;
+        }
+        if (code >= 500 && canRetry) { Utilities.sleep(2000 * attempt); continue; }
+        break;
+      }
       if (code < 200 || code >= 300) throw new Error('GitHub '+method+' '+path+' HTTP '+code);
       return JSON.parse(r.getContentText());
     }
